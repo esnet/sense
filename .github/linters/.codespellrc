@@ -1,0 +1,4 @@
+[codespell]
+skip = Gemfile.lock
+# rouge: Jekyll's highlighter. nd: inline column header. SLAC: the laboratory. requestor: the SENSE term.
+ignore-words-list = rouge,nd,slac,requestor

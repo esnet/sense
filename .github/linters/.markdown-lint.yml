@@ -1,0 +1,8 @@
+---
+# markdownlint reads the Markdown before Jekyll renders Liquid, so rules that misread Liquid or front matter are off.
+default: true
+MD013: false  # tables, URLs, and command lines run past any fixed width
+MD033: false  # pages embed HTML
+MD041: false  # pages open with front matter, and the layout renders the H1
+MD056: false  # the | in {{ ... | relative_url }} reads as an extra table cell
+MD060: false  # table pipe spacing is not enforced

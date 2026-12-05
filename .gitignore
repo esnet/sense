@@ -1,0 +1,34 @@
+# Jekyll and Bundler
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/bundle/
+.bundle/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local specs and tickets
+.scratch/
+
+# Only sense-* agents and skills are shared; everything else in an agent directory (worktrees, local settings,
+# personal agents and skills) stays local, in every harness's directory.
+.claude/*
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/sense-*.md
+!.claude/skills
+.agents/*
+!.agents/agents/
+.agents/agents/*
+!.agents/agents/sense-*.md
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/sense-*/
+.codex/*
+!.codex/agents/
+.codex/agents/*
+!.codex/agents/sense-*.toml

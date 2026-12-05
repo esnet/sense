@@ -54,9 +54,9 @@ The exporter provides time-series data for dashboards and alerts. SiteRM's built
 
 ---
 
-## Step 1 — Install the Prometheus SNMP Exporter
+## Step 1 — Install the Prometheus SNMP exporter
 
-### Option A — Docker (Recommended)
+### Option A — Docker (recommended)
 
 ```bash
 docker run -d \
@@ -67,7 +67,7 @@ docker run -d \
   prom/snmp-exporter:latest
 ```
 
-### Option B — Native Binary
+### Option B — Native binary
 
 Download the latest release from [https://github.com/prometheus/snmp_exporter/releases](https://github.com/prometheus/snmp_exporter/releases):
 
@@ -96,7 +96,7 @@ systemctl enable --now snmp-exporter
 
 ---
 
-## Step 2 — Configure SNMP Module
+## Step 2 — Configure SNMP module
 
 The SNMP Exporter uses a `snmp.yml` configuration file that defines which OIDs to collect. You can generate it with the [snmp_exporter generator](https://github.com/prometheus/snmp_exporter/tree/main/generator) or use the pre-built modules provided in the container.
 
@@ -146,7 +146,7 @@ Supported `priv_protocol` values: `AES`, `DES`.
 
 ---
 
-## Step 3 — Configure Prometheus Scrape
+## Step 3 — Configure Prometheus scrape
 
 In your Prometheus configuration (`prometheus.yml`), add a scrape job for each switch:
 
@@ -187,7 +187,7 @@ scrape_configs:
 
 ---
 
-## Step 4 — Verify the Exporter
+## Step 4 — Verify the exporter
 
 Confirm that the exporter can reach a switch:
 

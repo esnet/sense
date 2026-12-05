@@ -3,7 +3,7 @@ main:
     url: /architecture/
   - title: "Services"
     url: /services/
-  - title: "Documentation"
+  - title: "SENSE Documentation"
     url: /docs/
   - title: "Releases"
     url: /releases/
@@ -13,25 +13,25 @@ main:
 docs:
   - title: SENSE
     children:
-      - title: "Documentation home"
+      - title: "SENSE Documentation"
         url: /docs/
-      - title: "SiteRM"
+      - title: "SiteRM Documentation"
         url: /docs/siterm/
-      - title: "SENSE-O and SENSE-P"
+      - title: "SENSE-O and SENSE-P Documentation"
         url: /docs/sense-o/
-      - title: "Architecture"
+      - title: "SENSE Architecture"
         url: /architecture/
-      - title: "Services and Use Cases"
+      - title: "SENSE Services and Use Cases"
         url: /services/
-      - title: "FAQ"
+      - title: "SENSE Frequently Asked Questions"
         url: /faq/
-      - title: "Service Request Examples"
+      - title: "A Practical Guide to SENSE Network Service Requests"
         url: /blog/sense-network-service-examples/
-      - title: "Client Recipes"
+      - title: "SENSE Client Recipes: Discovery, Bandwidth, and Scheduling"
         url: /blog/sense-client-discovery-and-scheduling/
-  - title: Project resources
+  - title: Project Resources
     children:
-      - title: "Release tracker"
+      - title: "SENSE Releases"
         url: /releases/
       - title: "Useful Links"
         url: /docs/useful-links/
@@ -41,21 +41,21 @@ docs:
 siterm:
   - title: SiteRM
     children:
-      - title: "Documentation home"
+      - title: "SENSE Documentation"
         url: /docs/
-      - title: "SiteRM overview"
+      - title: "SiteRM Documentation"
         url: /docs/siterm/
-      - title: "Release notes"
+      - title: "SiteRM Releases"
         url: /releases/siterm/
   - title: Getting Started
     children:
-      - title: "Stable Release"
+      - title: "SiteRM Stable Release"
         url: /docs/siterm/stable-release/
-      - title: "Quick Start"
+      - title: "Quick Installation"
         url: /docs/siterm/install-quick-start/
       - title: "Supported Network Devices"
         url: /docs/siterm/getting-started/install-supported-network-devices/
-      - title: "L3 Deployment Example"
+      - title: "Example Deployment: L3 Priority Paths for 8 Storage Servers"
         url: /docs/siterm/getting-started/l3-deployment-example/
 
   - title: Customization
@@ -70,7 +70,7 @@ siterm:
         url: "/docs/siterm/customization/configuration-debugger/"
       - title: "Advanced Frontend Configuration"
         url: "/docs/siterm/customization/configuration-advanced/"
-      - title: "Authentication"
+      - title: "Authentication Configuration"
         url: "/docs/siterm/customization/authentication/"
       - title: "Enable Switch Control"
         url: "/docs/siterm/customization/enable-switch-control/"
@@ -99,13 +99,13 @@ siterm:
 
   - title: "Optional Installation"
     children:
-      - title: "Software Router (FRR)"
+      - title: "Software Based Router (FRR)"
         url: /docs/siterm/optional-install/software-based-router/
-      - title: "Software Router (FRR + DPDK)"
+      - title: "Software Based Router (FRR) + Data Plane Development Kit (DPDK)"
         url: /docs/siterm/optional-install/software-based-router-dpdk/
       - title: "Custom SNMP Exporter"
         url: /docs/siterm/optional-install/custom-snmp-exporter/
-      - title: "DSCP Marking Tool"
+      - title: "DSCP Marking"
         url: /docs/siterm/optional-install/dscp-marking/
       - title: "QoS Only Service (siterm-qos)"
         url: /docs/siterm/optional-install/siterm-qos/
@@ -124,14 +124,14 @@ siterm:
         url: /docs/siterm/operational/common-issues/
       - title: "Error Code Reference (exccode)"
         url: /docs/siterm/operational/error-codes/
-      - title: "Quality of Service (QoS)"
+      - title: "Quality of Service"
         url: /docs/siterm/operational/quality-of-service/
       - title: "Manual Testing: Network Control (VLAN)"
         url: /docs/siterm/operational/manual-testing-network-control/
 
   - title: "Network Devices"
     children:
-      - title: "Supported Devices Overview"
+      - title: "Supported Network Devices"
         url: /docs/siterm/getting-started/install-supported-network-devices/
       - title: "Dell EMC OS 9"
         url: /docs/siterm/devices/dell-os9/
@@ -155,21 +155,21 @@ siterm:
 sense-o:
   - title: SENSE-O and SENSE-P
     children:
-      - title: "Documentation home"
+      - title: "SENSE Documentation"
         url: /docs/
-      - title: "SENSE-O and portal overview"
+      - title: "SENSE-O and SENSE-P Documentation"
         url: /docs/sense-o/
-      - title: "Release notes"
+      - title: "SENSE-O Releases"
         url: /releases/sense-o/
-  - title: Deployment and configuration
+  - title: Deployment and Configuration
     children:
-      - title: "Kubernetes installation"
+      - title: "Deploy on Kubernetes"
         url: /docs/sense-o/installation/kubernetes/
-      - title: "Keycloak realm"
+      - title: "Configure the Keycloak Realm"
         url: /docs/sense-o/configuration/keycloak/
   - title: Operations
     children:
-      - title: "Portal users and roles"
+      - title: "Manage Portal Users and Roles"
         url: /docs/sense-o/operations/user-administration/
-      - title: "System backup and restore"
+      - title: "Export and Restore Configuration"
         url: /docs/sense-o/operations/system-backup-and-restore/

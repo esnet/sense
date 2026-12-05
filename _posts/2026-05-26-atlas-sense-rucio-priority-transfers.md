@@ -1,6 +1,6 @@
 ---
 layout: presentation
-title: "ATLAS journey integrating into the SENSE/Rucio Priority Data Transfer Service"
+title: "ATLAS Journey Integrating into the SENSE/Rucio Priority Data Transfer Service"
 date: 2026-05-26 14:39:00 +0700
 author: SENSE team
 blog_type: Presentation
@@ -30,7 +30,7 @@ cover: "/assets/images/presentations/atlas-sense-rucio-chep-2026.png"
 cover_width: 1200
 cover_height: 675
 cover_alt: >-
-  Title slide for ATLAS journey integrating into the SENSE/Rucio Priority
+  Title slide for ATLAS Journey Integrating into the SENSE/Rucio Priority
   Data Transfer Service, presented by Aashay Arora at CHEP 2026.
 image:
   path: /assets/images/presentations/atlas-sense-rucio-chep-2026.png

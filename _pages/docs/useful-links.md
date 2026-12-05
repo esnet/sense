@@ -8,7 +8,7 @@ sidebar:
   nav: "docs"
 ---
 
-## SENSE Project
+## SENSE project
 
 | Resource | URL |
 |---|---|
@@ -21,7 +21,7 @@ sidebar:
 
 ---
 
-## SENSE Code Repositories
+## SENSE code repositories
 
 | Repository | Description | URL |
 |---|---|---|
@@ -30,7 +30,7 @@ sidebar:
 
 ---
 
-## SiteRM Code Repositories
+## SiteRM code repositories
 
 | Repository | Description | URL |
 |---|---|---|
@@ -43,7 +43,7 @@ sidebar:
 
 ---
 
-## Ansible Collections
+## Ansible collections
 
 | Collection | Network OS | URL |
 |---|---|---|
@@ -59,7 +59,7 @@ sidebar:
 
 ---
 
-## Docker Hub Images
+## Docker Hub images
 
 | Image | Description | URL |
 |---|---|---|
@@ -111,7 +111,7 @@ sidebar:
 
 ---
 
-## Research Network Infrastructure
+## Research network infrastructure
 
 | Resource | URL |
 |---|---|

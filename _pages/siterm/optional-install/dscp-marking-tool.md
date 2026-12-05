@@ -16,11 +16,11 @@ The SiteRM Agent applies DSCP marks on DTN hosts for every active delta with a s
 
 ---
 
-## How It Works
+## How it works
 
 The service class in `hasService.type` selects the DSCP mark. The Agent uses a different mechanism for each path type.
 
-### L2 Paths (VLAN interfaces)
+### L2 paths (VLAN interfaces)
 
 For L2 connections (`vsw` and `kube` delta types), the Agent uses Linux **`tc` (traffic control)** to rewrite the DSCP field on all egress traffic on the VLAN interface:
 
@@ -48,7 +48,7 @@ tc filter add dev vlan.3600 parent 1: protocol ipv6 prio 11 \
 
 When a delta is decommissioned, the Agent removes the root qdisc (which removes all attached filters).
 
-### L3 Paths (Routed, IPv6 only)
+### L3 paths (routed, IPv6 only)
 
 For L3 routing service (`rst`) deltas, the Agent uses **`ip6tables`** to mark traffic by destination IPv6 prefix:
 
@@ -70,7 +70,7 @@ The L3 rules have these constraints:
 
 ---
 
-## DSCP Values
+## DSCP values
 
 The following DSCP values are applied automatically based on the delta's service class:
 
@@ -98,7 +98,7 @@ DSCP marking runs automatically as part of the SiteRM Agent Ruler. The only prer
 
 ---
 
-## Disabling DSCP Marking
+## Disabling DSCP marking
 
 DSCP marking is enabled by default. To disable it, set `nodscp: true` in the agent's `main.yaml` configuration:
 
@@ -115,7 +115,7 @@ Note that the `norules` toggle is an outer gate -- when `norules: true`, all rul
 
 ---
 
-## Verifying DSCP Marking
+## Verifying DSCP marking
 
 ### Check active `tc` rules (L2)
 
@@ -148,7 +148,7 @@ tcpdump -i vlan.3600 -v ip6 -c 20 | grep "class"
 
 ---
 
-## Firewall Considerations
+## Firewall considerations
 
 - Ensure your site firewall does **not** reclassify or zero out the DSCP field on packets leaving the site.
 - Most WAN/campus networks operate on a **trust boundary** policy -- verify with your network team whether DSCP marks from DTN hosts are honored upstream.
@@ -156,7 +156,7 @@ tcpdump -i vlan.3600 -v ip6 -c 20 | grep "class"
 
 ---
 
-## Related Topics
+## Related topics
 
 - [Quality of Service (QoS)]({{ '/docs/siterm/operational/quality-of-service/' | relative_url }}) -- SiteRM host-level QoS
 - [Agent Configuration]({{ '/docs/siterm/customization/configuration-agent/' | relative_url }}) -- Interface and QoS configuration for the SiteRM Agent

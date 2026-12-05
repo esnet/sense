@@ -14,7 +14,7 @@ Each administrative domain needs at least one **SiteRM Frontend**. It communicat
 
 Supported platforms are Docker, Podman, and Kubernetes. You need a valid certificate and private key from a CA trusted by the OSG CA Distribution, such as Let's Encrypt or InCommon. For networking, open the access listed under [Firewall requirements]({{ '/docs/siterm/install-quick-start/#firewall-requirements' | relative_url }}); you may restrict it to the listed hosts.
 
-## SiteRM-FE Installation First time (Docker/Podman)
+## SiteRM-FE installation first time (Docker/Podman)
 
 Before a first installation:
 
@@ -92,7 +92,7 @@ The `siterm-startup` directory structure changed in 1.6.0, including certificate
 
 6. Verify that the Web UI is accessible and the status panel (top right) shows all services as **Ready**. See [Common issues]({{ '/docs/siterm/operational/common-issues/' | relative_url }}) if not.
 
-## SiteRM-FE Installation First time (Kubernetes cluster with Helm)
+## SiteRM-FE installation first time (Kubernetes cluster with Helm)
 
 Before a first installation:
 

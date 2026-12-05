@@ -36,7 +36,7 @@ The Frontend looks up the agent's `node_exporter` URL from the host database (po
 
 ---
 
-## Step 1: Find the Frontend's IP Address
+## Step 1: Find the Frontend's IP address
 
 Log in to the SiteRM Frontend host, pod, or container and find every outbound address. The Agent firewall must allow these addresses on port 9100.
 
@@ -52,7 +52,7 @@ Record both addresses. You will use them in the firewall rules on each agent/DTN
 
 ---
 
-## Step 2: Restrict Port 9100 on the Agent
+## Step 2: Restrict port 9100 on the Agent
 
 Run the following commands on each **agent/DTN host** where `node_exporter` is running. Replace `<FE_IPV4>` and `<FE_IPV6>` with the addresses found in Step 1.
 
@@ -108,7 +108,7 @@ systemctl enable nftables
 
 ---
 
-## Step 3: Configure the Agent for Passthrough
+## Step 3: Configure the Agent for passthrough
 
 Edit your agent's `main.yaml` in the remote Git config repository. Under the `general` section, add or update:
 
@@ -142,7 +142,7 @@ After updating the config, the agent will pick up the new settings on its next c
 
 ---
 
-## Step 4: Verify the Passthrough
+## Step 4: Verify the passthrough
 
 From any host that can reach the SiteRM Frontend, verify that metrics are accessible through the passthrough endpoint (requires authentication and token):
 

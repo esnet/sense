@@ -113,7 +113,11 @@ end
     "prev" => "#{expected_origin}/blog/",
     "next" => "#{expected_origin}/blog/page/3/"
   },
-  "blog/page/3/index.html" => { "prev" => "#{expected_origin}/blog/page/2/" }
+  "blog/page/3/index.html" => {
+    "prev" => "#{expected_origin}/blog/page/2/",
+    "next" => "#{expected_origin}/blog/page/4/"
+  },
+  "blog/page/4/index.html" => { "prev" => "#{expected_origin}/blog/page/3/" }
 }.each do |relative_path, expected_links|
   path = site.join(relative_path)
   next errors << "missing paginated SEO target: #{relative_path}" unless path.file?

@@ -1,5 +1,5 @@
 ---
-title: Configure the SENSE Keycloak realm
+title: Configure the SENSE Keycloak Realm
 description: "Set up the portal redirect and Orchestrator service account in the SENSE Keycloak realm."
 permalink: /docs/sense-o/configuration/keycloak/
 sidebar:

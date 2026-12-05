@@ -1,6 +1,6 @@
 ---
 layout: release_archive
-title: SENSE-O releases
+title: SENSE-O Releases
 description: "Release notes for the SENSE Orchestrator and SENSE Portal."
 permalink: /releases/sense-o/
 product: sense-o

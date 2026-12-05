@@ -1,5 +1,5 @@
 ---
-title: "SENSE frequently asked questions"
+title: "SENSE Frequently Asked Questions"
 summary: "Short answers about what SENSE does, how it treats other traffic, and who controls access."
 description: "Answers to common questions about SENSE: guaranteed bandwidth, effects on other traffic, access control, service profiles, operations, and support."
 layout: single

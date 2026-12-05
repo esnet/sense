@@ -26,7 +26,7 @@ With VPP, FRR handles control-plane routing and VPP handles the data plane. The 
 
 ---
 
-## Ansible Inventory Configuration
+## Ansible inventory configuration
 
 ```yaml
 inventory:
@@ -44,7 +44,7 @@ FRR devices typically do not use SNMP monitoring, so you can omit `snmp_params`.
 
 ---
 
-## Facts Collection
+## Facts collection
 
 SiteRM runs standard Linux network commands over SSH to collect topology and interface data from FRR systems:
 
@@ -76,7 +76,7 @@ SiteRM extracts:
 
 ---
 
-## VLAN Creation and Deletion
+## VLAN creation and deletion
 
 FRR-based systems use Linux VLAN sub-interfaces or bridge/VLAN interfaces. The `sense.frr` collection configures the Linux networking stack directly via commands or by interacting with the FRR management daemon.
 
@@ -108,7 +108,7 @@ ip link del eth0.3617
 
 ---
 
-## BGP Configuration
+## BGP configuration
 
 FRR BGP is configured through FRR's vtysh management shell. The `sense.frr` collection applies configuration by communicating with the FRR daemon.
 
@@ -163,7 +163,7 @@ write memory
 
 ---
 
-## Ping and Traceroute
+## Ping and traceroute
 
 SENSE can issue active probes from FRR-based systems (requires IP assigned to a SENSE VLAN interface).
 
@@ -192,7 +192,7 @@ traceroute 10.0.0.1
 
 ---
 
-## Switch Configuration in `main.yaml`
+## Switch configuration in `main.yaml`
 
 ```yaml
 frr_s0:
@@ -214,9 +214,9 @@ frr_s0:
 
 ---
 
-## Deployment Options
+## Deployment options
 
-### Docker / Bare-metal
+### Docker / bare-metal
 
 FRR is commonly deployed as a Docker container on a bare-metal host. Refer to the [Software Based Router (FRR) guide]({{ '/docs/siterm/optional-install/software-based-router/' | relative_url }}) for Docker Compose deployment instructions.
 
@@ -267,7 +267,7 @@ modprobe sch_htb sch_sfq ifb sch_ingress cls_u32 act_mirred
 
 ---
 
-## Known Limitations and Notes
+## Known limitations and notes
 
 - QoS rate limiting on FRR is applied at the Linux host level by the SiteRM Agent (using `tc`/FireQOS), not at the FRR/switch level.
 - BGP multipath works through ECMP in FRR. Multiple BGP peers for the same destination create multipath routes.
@@ -276,7 +276,7 @@ modprobe sch_htb sch_sfq ifb sch_ingress cls_u32 act_mirred
 
 ---
 
-## Useful Links
+## Useful links
 
 - [sense-frr-collection GitHub](https://github.com/sdn-sense/sense-frr-collection)
 - [FRRouting Documentation](https://docs.frrouting.org/)

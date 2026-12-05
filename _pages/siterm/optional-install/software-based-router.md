@@ -72,7 +72,7 @@ FRR needs direct access to the host interfaces and kernel routing table, so BGP 
 
 ---
 
-## Step 2 — Configure FRR Daemons
+## Step 2 — Configure FRR daemons
 
 Create the daemons configuration file at `./etc/frr/daemons`:
 
@@ -100,7 +100,7 @@ bgpd_options="   -A 127.0.0.1"
 
 ---
 
-## Step 3 — Create Initial FRR Configuration
+## Step 3 — Create initial FRR configuration
 
 Create the initial configuration at `./etc/frr/frr.conf`. Replace `REPLACEME_HOSTNAME` and `REPLACEME_ASN` with your site's values:
 
@@ -203,7 +203,7 @@ docker exec -it frr vtysh -c "show bgp summary"
 
 ## Step 5 — Configure SiteRM Frontend
 
-### 5a — Add FRR to the Ansible Inventory
+### 5a — Add FRR to the Ansible inventory
 
 In the SiteRM Frontend ansible configuration (`fe/conf/etc/ansible-conf.yaml`), add your FRR node:
 
@@ -220,7 +220,7 @@ inventory:
 
 SiteRM connects by SSH to the host running FRR, then uses `docker exec` inside the container. The `network_os: sense.frr.frr` plugin handles both steps.
 
-### 5b — Register FRR Node in Site Configuration
+### 5b — Register FRR node in site configuration
 
 In the SiteRM Frontend `main.yaml`, add the FRR node as a switch:
 
@@ -242,7 +242,7 @@ MAIN:
 
 ---
 
-## Step 6 — Apply Kernel Tuning (Recommended)
+## Step 6 — Apply kernel tuning (recommended)
 
 For high-throughput BGP routing, apply these kernel TCP tuning parameters on the FRR host:
 

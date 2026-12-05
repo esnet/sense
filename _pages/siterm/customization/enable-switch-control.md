@@ -68,7 +68,7 @@ inventory:
 
 ## Plugin configuration options
 
-### Network OS Selection
+### Network OS selection
 
 * Dell OS 9 - `sense.dellos9.dellos9`
 * Dell OS 10 - `sense.dellos10.dellos10`

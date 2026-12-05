@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "A practical guide to SENSE network service requests"
+title: "A Practical Guide to SENSE Network Service Requests"
 date: 2026-11-20 12:00:00 -0600
 summary: "Practical SENSE request examples for Layer 2 paths, managed IP addressing, diagnostic IPs, Layer 3 BGP peering, and multipoint VLANs."
 description: "Practical SENSE request examples for Layer 2 paths, managed IP addressing, diagnostic IPs, Layer 3 BGP peering, and multipoint VLANs."
@@ -16,7 +16,7 @@ image:
   height: 630
   alt: SENSE end-to-end network orchestration for science workflows
 cover: /assets/images/blog/sense-network-service-examples.svg
-cover_alt: "Title card for A practical guide to SENSE network service requests"
+cover_alt: "Title card for A Practical Guide to SENSE Network Service Requests"
 cover_width: 1200
 cover_height: 675
 ---

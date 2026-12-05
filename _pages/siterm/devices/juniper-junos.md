@@ -192,7 +192,7 @@ delete interfaces irb unit 3607
 
 ---
 
-## MX / PTX Virtual-Switch Mode
+## MX / PTX virtual-switch mode
 
 Juniper MX and PTX routers do not use the `family ethernet-switching` VLAN model of the EX/QFX switches. Instead, SiteRM places SENSE VLANs inside a dedicated `virtual-switch` routing-instance and bridges tagged sub-units into it. This path is selected per-device with `ansparams.vlanmode`:
 

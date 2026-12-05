@@ -8,6 +8,7 @@ with docs pages, release posts, and articles.
 - StackV (SENSE-O source) is private. Never link into its source, commits, PRs, or releases; quote the setting or
   behaviour instead.
 - Verify commands, paths, keys, and UI labels against the product source. Do not invent operational steps.
+- Follow `DESIGN.md` for casing, labels, page patterns, and visual design.
 
 ## Release docs intake
 

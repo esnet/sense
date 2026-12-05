@@ -63,7 +63,7 @@ Use plain FRR when:
 
 ---
 
-## Step 1 — Prepare the Host
+## Step 1 — Prepare the host
 
 ### Enable hugepages
 
@@ -94,7 +94,7 @@ dmesg | grep -i iommu
 # Should see: "Intel-IOMMU: enabled"
 ```
 
-### Bind NIC to DPDK-compatible Driver
+### Bind NIC to DPDK-compatible driver
 
 Identify your NIC's PCI address:
 
@@ -271,7 +271,7 @@ MAIN:
 
 ---
 
-## Step 6 — Tune Interfaces for High Throughput
+## Step 6 — Tune interfaces for high throughput
 
 Run the interface tuning script on each data interface before binding to DPDK. This sets optimal NIC parameters for jumbo frames and high queue depth:
 

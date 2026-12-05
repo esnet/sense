@@ -1,5 +1,5 @@
 ---
-title: SENSE-O and SENSE-P documentation
+title: SENSE-O and SENSE-P Documentation
 description: "Deploy and operate the SENSE Orchestrator and its portal."
 permalink: /docs/sense-o/
 sidebar:

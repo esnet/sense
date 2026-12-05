@@ -1,6 +1,6 @@
 ---
 layout: presentation
-title: "SENSE services for Rucio/FTS based data transfers"
+title: "SENSE Services for Rucio/FTS Based Data Transfers"
 date: 2026-10-02 12:00:00 +0200
 author: SENSE team
 blog_type: Presentation
@@ -27,7 +27,7 @@ cover: "/assets/images/presentations/sense-rucio-lhcopn-lhcone57-2026.png"
 cover_width: 1440
 cover_height: 811
 cover_alt: >-
-  Title slide for SENSE services for Rucio and FTS based data transfers,
+  Title slide for SENSE Services for Rucio/FTS Based Data Transfers,
   presented at the 57th LHCOPN-LHCONE meeting in Naples.
 image:
   path: /assets/images/presentations/sense-rucio-lhcopn-lhcone57-2026.png

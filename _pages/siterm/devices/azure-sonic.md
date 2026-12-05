@@ -24,7 +24,7 @@ SiteRM manages switches running **Azure SONiC** (Software for Open Networking in
 
 ---
 
-## Ansible Inventory Configuration
+## Ansible inventory configuration
 
 ```yaml
 inventory:
@@ -45,7 +45,7 @@ inventory:
 
 ---
 
-## Facts Collection
+## Facts collection
 
 SiteRM runs these commands to collect topology and interface data from Azure SONiC:
 
@@ -67,7 +67,7 @@ SiteRM extracts:
 
 ---
 
-## VLAN Creation and Deletion
+## VLAN creation and deletion
 
 Azure SONiC uses a management framework based on the SONiC configuration database (`config_db`) and is configured through SONiC management CLI or REST API. The `sense.sonic` Ansible collection applies VLAN and BGP configuration by communicating with the SONiC management daemon directly.
 
@@ -100,7 +100,7 @@ config vlan del 3617
 
 ---
 
-## BGP Configuration
+## BGP configuration
 
 Azure SONiC BGP is managed through FRRouting (FRR) which is embedded in SONiC. The `sense.sonic` collection configures BGP by interfacing with the SONiC management framework, which translates to FRR/vtysh configuration internally.
 
@@ -137,7 +137,7 @@ router bgp 64513 vrf lhcone
 
 ---
 
-## Ping and Traceroute
+## Ping and traceroute
 
 SENSE can issue active probes from Azure SONiC devices (requires IP assigned to a SENSE VLAN interface).
 
@@ -165,7 +165,7 @@ traceroute 10.0.0.1
 
 ---
 
-## Switch Configuration in `main.yaml`
+## Switch configuration in `main.yaml`
 
 ```yaml
 sonic_s0:
@@ -187,7 +187,7 @@ sonic_s0:
 
 ---
 
-## Known Limitations and Notes
+## Known limitations and notes
 
 - Azure SONiC does not support SENSE network-level QoS rate limiting. Traffic shaping must be configured independently using SONiC QoS profiles.
 - BGP multipath is supported. Multiple VLAN + BGP peer pairs can share the same port with independent routing paths.
@@ -197,7 +197,7 @@ sonic_s0:
 
 ---
 
-## Useful Links
+## Useful links
 
 - [sense-sonic-collection GitHub](https://github.com/sdn-sense/sense-sonic-collection)
 - [Azure SONiC GitHub](https://github.com/sonic-net/sonic-buildimage)

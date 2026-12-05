@@ -41,7 +41,7 @@ SiteRM checks for configuration changes every hour. To apply a change sooner, op
 
 To remove a host record without changing the network, open **Frontend Configuration** in the Web UI and delete the host.
 
-## Frontend CLI Commands
+## Frontend CLI commands
 
 Run all commands in this section inside the Frontend container.
 
@@ -128,7 +128,7 @@ siterm-readiness [OPTIONS]
                  (useful for debugging failing service)
 ```
 
-## Log Archiver for Developers `siterm-log-archiver`
+## Log archiver for developers `siterm-log-archiver`
 
 `siterm-log-archiver` creates a compressed archive of SiteRM logs for support.
 
@@ -151,7 +151,7 @@ To inspect the actions SiteRM performs on network devices:
 1. Enter the Frontend Docker container or Kubernetes pod and run `cd /opt/siterm/config/ansible/sense`.
 2. Run `python3 test-runner.py`. Full debug output is verbose.
 
-## In case of issue with a Service
+## In case of issue with a service
 
 * Read `/var/log/siterm-site-fe/<Service>/api.log` or `/var/log/siterm-site-agent/<Service>/api.log`.
 * If the cause is still unclear, [open a SiteRM issue](https://github.com/sdn-sense/siterm).

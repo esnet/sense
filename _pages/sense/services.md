@@ -1,5 +1,5 @@
 ---
-title: "SENSE services and use cases"
+title: "SENSE Services and Use Cases"
 summary: "The network services SENSE provisions, and the science communities and infrastructure projects that use them."
 description: "SENSE network services and use cases: Layer 2 and Layer 3 services, the Priority Network Service for LHC data, and AmSC resource orchestration."
 layout: single

@@ -1,5 +1,5 @@
 ---
-title: "SiteRM quick installation"
+title: "SiteRM Quick Installation"
 layout: single
 classes: wide
 permalink: "/docs/siterm/install-quick-start/"
@@ -59,9 +59,9 @@ Notes:
 
 ---
 
-## Firewall Requirements
+## Firewall requirements
 
-### Frontend Firewall Requirements
+### Frontend firewall requirements
 
 The Frontend needs outbound access to the following services. You may restrict access to these hosts.
 
@@ -75,11 +75,11 @@ The Frontend needs outbound access to the following services. You may restrict a
   - IP range: `67.58.51.132–67.58.51.137`
   - Ports: 8080, 8443, 9100
 
-### Agent Firewall Requirements
+### Agent firewall requirements
 
 - Every Agent must be able to reach the Frontend on port **443** (HTTPS).
 
-## Installation Methods
+## Installation methods
 
 You can install SiteRM with:
 
@@ -180,6 +180,6 @@ siterm_frontend:
 
 - Push the configuration changes to GitHub. The Frontend is now ready to install.
 
-### SiteRM Frontend Installation
+### SiteRM Frontend installation
 
 Continue with the [Frontend installation guide]({{ '/docs/siterm/main-install/frontend/' | relative_url }}) for Docker, Podman, or Kubernetes setup and post-installation checks.

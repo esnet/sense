@@ -1,6 +1,6 @@
 ---
 layout: release_archive
-title: "SiteRM releases"
+title: "SiteRM Releases"
 description: "SiteRM release notes, upgrade guidance, and source tags."
 permalink: /releases/siterm/
 product: siterm

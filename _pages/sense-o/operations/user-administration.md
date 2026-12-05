@@ -1,5 +1,5 @@
 ---
-title: Manage SENSE Portal users and roles
+title: Manage SENSE Portal Users and Roles
 description: "Review registration requests, approve access, and manage direct role assignments in SENSE-P."
 permalink: /docs/sense-o/operations/user-administration/
 sidebar:

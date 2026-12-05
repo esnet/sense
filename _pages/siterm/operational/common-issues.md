@@ -110,7 +110,7 @@ Exception: Mapping file /tmp/git_config/<SITE_NAME>/mapping.yaml does not exist.
 
 ---
 
-## PluginException: interface not found
+## PluginException: Interface not found
 
 ```text
 SiteRMLibs.CustomExceptions.PluginException: Interface enp1s0np0 was not found on the system. Misconfiguration

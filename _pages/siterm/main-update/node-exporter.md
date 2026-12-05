@@ -8,7 +8,7 @@ sidebar:
   nav: "siterm"
 ---
 
-## SiteRM Node Monitoring
+## SiteRM node monitoring
 
 SiteRM uses Prometheus `node_exporter` for host metrics.
 
@@ -27,11 +27,11 @@ Use the [SENSE helper scripts](https://github.com/sdn-sense/siterm-startup/tree/
 
 Install `node_exporter` with the method used by your Kubernetes platform, then [configure host monitoring](#configure-host-monitoring).
 
-## Configure Host Monitoring
+## Configure host monitoring
 
 In the remote Git configuration repository, set `general.node_exporter` in the Agent's `main.yaml`.
 
-## Security: Restrict Port 9100 and Enable Passthrough
+## Security: Restrict port 9100 and enable passthrough
 
 By default, `node_exporter` listens on port 9100. Security scanners often flag its `/debug/pprof` endpoint, which is part of the Go runtime, when that port is widely reachable.
 

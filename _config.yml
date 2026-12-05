@@ -29,6 +29,7 @@ include:
 
 exclude:
   - AGENTS.md
+  - DESIGN.md
   - Gemfile
   - Gemfile.lock
   - README.md

@@ -26,7 +26,7 @@ format: "PDF"
 length: "27 slides"
 status: "Conference presentation"
 external_url: "https://agenda.hep.wisc.edu/event/2432/contributions/38336/attachments/11370/15129/SENSE%20in%20ATLAS.pdf"
-cta_label: "View presentation PDF"
+cta_label: "View Presentation PDF"
 image:
   path: /assets/images/social/sense-social-card.png
   width: 1200

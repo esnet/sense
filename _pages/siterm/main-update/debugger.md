@@ -18,7 +18,7 @@ The optional **SiteRM Debugger** runs iPerf, FDT, ping, and traceroute tests. Wh
 - Certificate: a host certificate and key pair from a CA trusted by the OSG CA Distribution, such as Let's Encrypt or InCommon; the Debugger can reuse the Agent pair
 - Networking: no inbound ports required
 
-## SiteRM-Debugger Installation First time (Docker/Podman)
+## SiteRM-Debugger installation first time (Docker/Podman)
 
 Before a first installation:
 
@@ -39,7 +39,7 @@ Before a first installation:
 3. Run `git pull` in the `siterm-startup` checkout.
 4. Apply the documented changes, then restart: `cd agent/docker/ && ./restart-new-image.sh -i latest`.
 
-## SiteRM-Debugger Installation (Kubernetes cluster with Helm)
+## SiteRM-Debugger installation (Kubernetes cluster with Helm)
 
 Before a first installation:
 
@@ -54,7 +54,7 @@ Before a first installation:
 5. Refresh it: `helm repo update`.
 6. Install the chart: `helm install siterm siterm/siterm-debugger -f values.yaml`.
 
-## SiteRM-Debugger Upgrade (Using Kubernetes cluster with Helm)
+## SiteRM-Debugger upgrade (using Kubernetes cluster with Helm)
 
 1. Review the [releases](https://github.com/sdn-sense/siterm/releases) for required configuration changes.
 2. Refresh the chart repository: `helm repo update`.

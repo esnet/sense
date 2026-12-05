@@ -19,7 +19,7 @@ The [SiteRM Frontend]({{ '/docs/siterm/main-install/frontend/' | relative_url }}
 - Networking: no inbound ports for the Agent itself
 - Monitoring: Prometheus and `node_exporter` monitor DTNs. Install `node_exporter` and open its port if the SENSE monitoring service should alert on this DTN.
 
-## SiteRM-Agent Installation First time (Docker/Podman)
+## SiteRM-Agent installation first time (Docker/Podman)
 
 Before a first installation:
 
@@ -77,7 +77,7 @@ The `siterm-startup` directory structure changed in 1.6.0, including certificate
 
 3. Open **Frontend Configuration** in the Frontend Web UI and confirm that the Agent hostname appears with a current status.
 
-## SiteRM-Agent Installation (Kubernetes cluster with Helm)
+## SiteRM-Agent installation (Kubernetes cluster with Helm)
 
 Before a first installation:
 
@@ -91,7 +91,7 @@ Before a first installation:
 4. Refresh it: `helm repo update`.
 5. Install the chart: `helm install siterm siterm/siterm-agent -f values.yaml`.
 
-## SiteRM-Agent Upgrade (Using Kubernetes cluster with Helm)
+## SiteRM-Agent upgrade (using Kubernetes cluster with Helm)
 
 1. Review the [release notes]({{ '/releases/siterm/' | relative_url }}) for required changes.
 2. Refresh the chart repository: `helm repo update`.

@@ -1,5 +1,5 @@
 ---
-title: SENSE documentation
+title: SENSE Documentation
 description: "Deployment, operations, and user guides for the SENSE ecosystem."
 permalink: /docs/
 sidebar:

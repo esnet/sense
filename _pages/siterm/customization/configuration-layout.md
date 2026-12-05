@@ -10,7 +10,7 @@ sidebar:
 
 Never commit passwords, private keys, or Ansible credentials to a public repository. See [Supported Network Devices]({{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}) for Ansible configuration details.
 
-## Main Site directory
+## Main site directory
 
 SiteRM configuration files must be valid YAML. Store them in a GitHub or GitLab repository under a `/<SITENAME>/` directory. Omit settings that should keep their defaults.
 

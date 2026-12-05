@@ -1,5 +1,5 @@
 ---
-title: SiteRM documentation
+title: SiteRM Documentation
 description: "Install, configure, and operate the Site Resource Manager."
 permalink: /docs/siterm/
 sidebar:

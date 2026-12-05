@@ -57,7 +57,7 @@ manualConfig:
         sitename: T3_US_SITENAME
 ```
 
-## Agent Configuration (`Agent01/main.yaml`)
+## Agent configuration (`Agent01/main.yaml`)
 
 ### `MAIN.general`
 

@@ -1,6 +1,6 @@
 ---
 layout: presentation
-title: "Network control that makes SENSE"
+title: "Network Control That Makes SENSE"
 date: 2024-11-19 12:00:00 -0500
 author: SENSE team
 blog_type: Presentation
@@ -25,7 +25,7 @@ cover: "/assets/images/presentations/network-control-makes-sense-sc24-2024.png"
 cover_width: 1440
 cover_height: 811
 cover_alt: >-
-  Title slide for Network control that makes SENSE, presented at SC24 in
+  Title slide for Network Control That Makes SENSE, presented at SC24 in
   Atlanta by Justas Balcas.
 image:
   path: /assets/images/presentations/network-control-makes-sense-sc24-2024.png

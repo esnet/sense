@@ -1,5 +1,5 @@
 ---
-title: "Selected publications"
+title: "Selected Publications"
 description: "Peer-reviewed work describing the SENSE architecture, integrations, and measured impact."
 layout: single
 classes: wide

@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "SENSE client recipes: discovery, bandwidth, and scheduling"
+title: "SENSE Client Recipes: Discovery, Bandwidth, and Scheduling"
 date: 2026-11-23 09:00:00 -0600
 summary: "Install the SENSE Python client, then use it to find sitenames, drivers, endpoint URNs, and address pools, ask for the maximum bandwidth between two endpoints, and schedule a service for a fixed window."
 description: "Install the SENSE Python client and use sense_util.py to find sitenames, endpoint URNs, address pools, maximum bandwidth, and to schedule services."
@@ -14,7 +14,7 @@ image:
   height: 630
   alt: SENSE end-to-end network orchestration for science workflows
 cover: /assets/images/blog/sense-client-discovery-and-scheduling.svg
-cover_alt: "Title card for SENSE client recipes: discovery, bandwidth, and scheduling"
+cover_alt: "Title card for SENSE Client Recipes: Discovery, Bandwidth, and Scheduling"
 cover_width: 1200
 cover_height: 675
 ---
@@ -408,7 +408,7 @@ The `bandwidth` result is in bits per second; the script converts it to Mbps. Wi
 
 Treat the answer as a snapshot. Another request can take part of that capacity a minute later, and the number describes only the path SENSE-O picked for this compute. Use it to choose the `capacity` for a new intent, with some headroom below the reported maximum.
 
-## Schedule a service: tomorrow at 9 am for 24 hours
+## Schedule a service: Tomorrow at 9 am for 24 hours
 
 A connection takes a `schedule` block with a `start` and either an `end` or a `duration`. SENSE-O validates each field against a fixed pattern and rejects the whole request if one does not match:
 

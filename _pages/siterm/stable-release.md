@@ -1,5 +1,5 @@
 ---
-title: SiteRM stable release
+title: SiteRM Stable Release
 description: "Find the current stable SiteRM version and its upgrade notes."
 layout: single
 classes: wide

@@ -25,7 +25,7 @@ sidebar:
 
 ---
 
-## Current Status
+## Current status
 
 The `sense-nokiasros-collection` repository is a placeholder and does not contain implementation code yet. SiteRM cannot read or configure Nokia SR-OS devices at this time.
 
@@ -33,7 +33,7 @@ If your site requires Nokia SR-OS integration, contact the SENSE team at [sense-
 
 ---
 
-## Useful Links
+## Useful links
 
 - [sense-nokiasros-collection GitHub](https://github.com/sdn-sense/sense-nokiasros-collection) *(placeholder)*
 - [Nokia SR-OS Documentation](https://documentation.nokia.com/)

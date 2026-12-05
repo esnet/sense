@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "SENSE QoS in plain words: what each class does"
+title: "SENSE QoS in Plain Words: What Each Class Does"
 date: 2026-11-24 09:00:00 -0600
 summary: "What guaranteedCapped, softCapped, and bestEffort do to your traffic on the host and on the switch, with a diagram and the resulting configuration for each one."
 description: "What the SENSE QoS classes guaranteedCapped, softCapped, and bestEffort do on the host and on the switch, with diagrams and the resulting configuration."
@@ -14,7 +14,7 @@ image:
   height: 630
   alt: SENSE end-to-end network orchestration for science workflows
 cover: /assets/images/blog/sense-qos-in-plain-words.svg
-cover_alt: "Title card for SENSE QoS in plain words: what each class does"
+cover_alt: "Title card for SENSE QoS in Plain Words: What Each Class Does"
 cover_width: 1200
 cover_height: 675
 ---

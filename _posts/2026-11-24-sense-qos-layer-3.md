@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "SENSE QoS on Layer 3 paths: finding the right hosts"
+title: "SENSE QoS on Layer 3 Paths: Finding the Right Hosts"
 date: 2026-11-24 09:30:00 -0600
 summary: "How SiteRM finds the hosts behind a Layer 3 request from their address range, what it configures there, and how to shape XRootD pods on Kubernetes workers with siterm-qos."
 description: "How SiteRM matches Layer 3 requests to hosts by address range, what it configures, and how siterm-qos shapes XRootD pods on Kubernetes workers."
@@ -14,7 +14,7 @@ image:
   height: 630
   alt: SENSE end-to-end network orchestration for science workflows
 cover: /assets/images/blog/sense-qos-layer-3.svg
-cover_alt: "Title card for SENSE QoS on Layer 3 paths: finding the right hosts"
+cover_alt: "Title card for SENSE QoS on Layer 3 Paths: Finding the Right Hosts"
 cover_width: 1200
 cover_height: 675
 ---
@@ -71,7 +71,7 @@ Addresses are [documentation prefixes](https://www.rfc-editor.org/rfc/rfc3849) a
 
 SENSE builds a VLAN between the two routers and a BGP session on it. Each router announces its prefix. For QoS, Site A now has to answer one question: which hosts send traffic from `2001:db8:10::/64`?
 
-## Step 1: each Agent looks for the range
+## Step 1: Each Agent looks for the range
 
 <figure class="service-diagram">
   <div class="service-diagram__viewport" tabindex="0" aria-label="Scrollable diagram of Agents matching a Layer 3 request by address range">
@@ -102,7 +102,7 @@ qos:
 
 The next step needs these entries. If no Agent lists the range, no Layer 3 rule is written anywhere at the site, and the log does not show an error.
 
-## Step 2: what is the share of this host?
+## Step 2: What is the share of this host?
 
 The request is for the whole range, and several hosts share it. The Frontend adds up the NIC capacity of all Agents that list the range and still report, and publishes the total. Each Agent then calculates its part:
 
@@ -112,7 +112,7 @@ share = request x (own NIC - reserved) / total NIC capacity behind the range
 
 With two 100 Gbps hosts, 1 Gbps reserved on each, and a 40 Gbps request, the share is `40 x 99 / 200 = 19.8` Gbps per host. When the shares of all paths on the NIC add up to more than the NIC minus the reserve, the Agent reduces all of them by the same factor, so that they fit. The smallest rate the Agent uses is 1 Gbps.
 
-## Step 3: the rule on the host
+## Step 3: The rule on the host
 
 The Agent writes one shaper on the data NIC with one class per path:
 
@@ -182,7 +182,7 @@ Partly. An entry under `qos.interfaces` with the pod range and the parent interf
 - The DSCP mark is still missing.
 - With an SR-IOV interface the packets do not pass through the host at all, so a host rule has nothing to act on.
 
-## siterm-qos: traffic control inside the XRootD container
+## siterm-qos: Traffic control inside the XRootD container
 
 QoS for a Multus pod has to be set where its traffic starts, in the network namespace of the pod. [`siterm-qos`]({{ '/docs/siterm/optional-install/siterm-qos/' | relative_url }}) does only that. It is one Python file that runs inside the XRootD container, or in a second container of the same pod, because containers in a pod share the network namespace.
 

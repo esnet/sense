@@ -25,7 +25,7 @@ sidebar:
 
 ---
 
-## Ansible Inventory Configuration
+## Ansible inventory configuration
 
 ```yaml
 inventory:
@@ -41,7 +41,7 @@ inventory:
 
 ---
 
-## Facts Collection
+## Facts collection
 
 SiteRM runs these commands to collect topology and interface data from FreeRTR:
 
@@ -79,7 +79,7 @@ SiteRM extracts:
 
 ---
 
-## Current Status and Roadmap
+## Current status and roadmap
 
 FreeRTR support is limited to visualization:
 
@@ -90,7 +90,7 @@ Full control-plane integration (VLAN creation, BGP) is planned for a future rele
 
 ---
 
-## Switch Configuration in `main.yaml`
+## Switch configuration in `main.yaml`
 
 ```yaml
 freertr_s0:
@@ -110,7 +110,7 @@ Do not configure `rsts_enabled` or `private_asn` for FreeRTR; BGP control is not
 
 ---
 
-## Known Limitations and Notes
+## Known limitations and notes
 
 - FreeRTR is only used for topology discovery (MRML visualization). No provisioning operations are performed on FreeRTR devices by SENSE.
 - LLDP must be enabled on FreeRTR interfaces for automatic topology stitching with adjacent devices.
@@ -118,7 +118,7 @@ Do not configure `rsts_enabled` or `private_asn` for FreeRTR; BGP control is not
 
 ---
 
-## Useful Links
+## Useful links
 
 - [sense-freertr-collection GitHub](https://github.com/sdn-sense/sense-freertr-collection)
 - [FreeRTR Project](http://www.freertr.org/)

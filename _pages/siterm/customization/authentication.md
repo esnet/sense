@@ -192,7 +192,7 @@ If the refresh token is expired or revoked, the Agent falls back to a full certi
 
 ---
 
-## Trust Store — Which CAs are Accepted
+## Trust store — which CAs are accepted
 
 The Frontend validates X.509 certificates against a filtered trust store built from `/etc/grid-security/certificates`. By default, it accepts certificates from these CA issuers:
 
@@ -222,7 +222,7 @@ docker exec -it siterm-fe ls /etc/grid-security/truststore/
 
 ---
 
-## JWT Key Pair — Auto-generation and Rotation
+## JWT key pair — auto-generation and rotation
 
 The Frontend auto-generates an RSA-3072 key pair at startup if one does not already exist:
 

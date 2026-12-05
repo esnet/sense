@@ -8,7 +8,7 @@ sidebar:
   nav: "siterm"
 ---
 
-## Information and Requirements
+## Information and requirements
 
 Each administrative domain needs at least one **SiteRM Frontend**. The Frontend communicates with Orchestrators, accepts deltas, prepares the site model, controls LAN switches, and collects configuration from DTNs and Agents.
 
@@ -18,7 +18,7 @@ Each administrative domain needs at least one **SiteRM Frontend**. The Frontend 
 
 Use the deployment method your site already supports. For a site without an existing container platform, Docker or Podman is the shortest path.
 
-## SiteRM-FE Installation First time (Docker/Podman)
+## SiteRM-FE installation first time (Docker/Podman)
 
 Before you start:
 
@@ -76,7 +76,7 @@ Copy the certificate and key into the startup tree:
 - Start the service with `cd fe/docker/ && ./run.sh -i latest`. The `-i latest` option selects the stable image.
 - If the Frontend reaches a network device only over IPv6, use host networking: `cd fe/docker/ && ./run.sh -i latest -n host`.
 
-## SiteRM-FE Installation First time (Kubernetes cluster with Helm)
+## SiteRM-FE installation first time (Kubernetes cluster with Helm)
 
 Before you start:
 

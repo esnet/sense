@@ -23,8 +23,8 @@ permalink: /
     <div class="home-hero-side">
       <p class="lead">SENSE gives science applications a way to request, provision, monitor, and troubleshoot network services across sites and administrative domains.</p>
       <div class="action-row">
-        <a class="button button-primary" href="{{ '/architecture/' | relative_url }}">Explore the architecture</a>
-        <a class="button" href="{{ '/docs/' | relative_url }}">Browse documentation</a>
+        <a class="button button-primary" href="{{ '/architecture/' | relative_url }}">Explore SENSE Architecture</a>
+        <a class="button" href="{{ '/docs/' | relative_url }}">Browse SENSE Documentation</a>
       </div>
     </div>
     <figure class="service-diagram home-hero-diagram">
@@ -67,7 +67,7 @@ permalink: /
         <li><h3>The service reports back</h3><p>Status, monitoring, and troubleshooting information return through the same API.</p></li>
       </ol>
       <div class="action-row">
-        <a class="text-link" href="{{ '/architecture/' | relative_url }}">Read the architecture</a>
+        <a class="text-link" href="{{ '/architecture/' | relative_url }}">Explore SENSE Architecture</a>
       </div>
     </div>
   </div>
@@ -80,10 +80,10 @@ permalink: /
       <p>An orchestrator, Resource Managers in every domain, and shared identity and monitoring.</p>
     </div>
     <ul class="service-rows">
-      <li><h3>SENSE Orchestrator</h3><p>Holds the end-to-end model, plans services across domains, and manages each one from request to teardown.</p><a class="text-link" href="{{ '/architecture/' | relative_url }}#sense-orchestrator-sense-o">About SENSE-O</a></li>
+      <li><h3>SENSE Orchestrator</h3><p>Holds the end-to-end model, plans services across domains, and manages each one from request to teardown.</p><a class="text-link" href="{{ '/architecture/' | relative_url }}#sense-orchestrator-sense-o">Read About SENSE-O</a></li>
       <li><h3>Resource Managers</h3><p>Control one domain each. Drivers embedded in the orchestrator reach NSI networks, Internet2 AL2S, FABRIC, L3VPNs, and clouds. Sites deploy SiteRM.</p><a class="text-link" href="{{ '/architecture/' | relative_url }}#resource-managers">Compare Resource Managers</a></li>
-      <li><h3>SENSE SSO</h3><p>Provides federated sign-in, role-based access control, and the service tokens used between components.</p><a class="text-link" href="{{ '/architecture/' | relative_url }}#sense-sso">About SENSE SSO</a></li>
-      <li><h3>RTMon</h3><p>Follows one flow across every domain it crosses and builds a live dashboard for that service.</p><a class="text-link" href="{{ '/architecture/' | relative_url }}#real-time-monitoring-rtmon">About RTMon</a></li>
+      <li><h3>SENSE SSO</h3><p>Provides federated sign-in, role-based access control, and the service tokens used between components.</p><a class="text-link" href="{{ '/architecture/' | relative_url }}#sense-sso">Read About SENSE SSO</a></li>
+      <li><h3>RTMon</h3><p>Follows one flow across every domain it crosses and builds a live dashboard for that service.</p><a class="text-link" href="{{ '/architecture/' | relative_url }}#real-time-monitoring-rtmon">Read About RTMon</a></li>
     </ul>
   </div>
 </section>
@@ -94,7 +94,7 @@ permalink: /
       <h2>Services across domains</h2>
       <p>Workflows choose the kind of connectivity they need. SENSE builds it across the sites and networks on the path.</p>
       <div class="action-row">
-        <a class="text-link" href="{{ '/services/' | relative_url }}">Compare services</a>
+        <a class="text-link" href="{{ '/services/' | relative_url }}">Compare Services</a>
       </div>
     </div>
     <ul class="rows">
@@ -113,9 +113,9 @@ permalink: /
       <p>LHC data movement uses SENSE services in production. Resource orchestration for the American Science Cloud is in design and prototype.</p>
     </div>
     <ul class="service-rows">
-      <li><h3>Priority Network Service</h3><p>Routes chosen IPv6 subnets over an ESnet OSCARS circuit between two sites. Traffic returns to the default path when the service ends.</p><a class="text-link" href="{{ '/services/' | relative_url }}#priority-network-service">How it works</a></li>
-      <li><h3>Rucio priority transfers</h3><p>Gives authorized CMS and ATLAS users priority for individual Rucio replication rules.</p><a class="text-link" href="{{ '/services/' | relative_url }}#rucio-priority-data-transfer-service">Read about Rucio</a></li>
-      <li><h3>AmSC resource orchestration</h3><p>Extends the SENSE orchestration framework to compute and data alongside the network.</p><a class="text-link" href="{{ '/services/' | relative_url }}#amsc-resource-orchestration">Read about AmSC-IRO</a></li>
+      <li><h3>Priority Network Service</h3><p>Routes chosen IPv6 subnets over an ESnet OSCARS circuit between two sites. Traffic returns to the default path when the service ends.</p><a class="text-link" href="{{ '/services/' | relative_url }}#priority-network-service">See How It Works</a></li>
+      <li><h3>Rucio priority transfers</h3><p>Gives authorized CMS and ATLAS users priority for individual Rucio replication rules.</p><a class="text-link" href="{{ '/services/' | relative_url }}#rucio-priority-data-transfer-service">Read About Rucio</a></li>
+      <li><h3>AmSC resource orchestration</h3><p>Extends the SENSE orchestration framework to compute and data alongside the network.</p><a class="text-link" href="{{ '/services/' | relative_url }}#amsc-resource-orchestration">Read About AmSC-IRO</a></li>
     </ul>
   </div>
 </section>
@@ -140,7 +140,7 @@ permalink: /
         <h3>One control plane across network platforms</h3>
         <p>SiteRM uses a shared resource model and vendor-specific backends to collect state and apply supported services across production and software-based network systems.</p>
         <div class="action-row">
-          <a class="text-link" href="{{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}">Compare supported capabilities</a>
+          <a class="text-link" href="{{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}">Compare Supported Network Devices</a>
         </div>
       </div>
       <ul class="vendor-cloud" aria-label="Supported production network platforms">
@@ -194,7 +194,7 @@ permalink: /
         </ul>
         {% endif %}
         <div class="action-row">
-          <a class="button" href="{{ latest_release.url | relative_url }}">Read the release notes</a>
+          <a class="button" href="{{ latest_release.url | relative_url }}">Read Release Notes</a>
         </div>
       </div>
     </div>
@@ -203,7 +203,7 @@ permalink: /
       {% for release in releases offset: 1 limit: 2 %}{% include release-card.html release=release heading='h3' %}{% endfor %}
     </div>
     {% endif %}
-    <a class="text-link" href="{{ '/releases/' | relative_url }}">Browse every release</a>
+    <a class="text-link" href="{{ '/releases/' | relative_url }}">View All Releases</a>
   </div>
 </section>
 {% endif %}
@@ -219,8 +219,8 @@ permalink: /
       <p class="card-meta meta-list"><span>{{ featured_presentation.event }}</span><time datetime="{{ featured_presentation.date | date_to_xmlschema }}">{{ featured_presentation.date | date: "%B %-d, %Y" }}</time></p>
       <p>{{ featured_presentation.summary }}</p>
       <div class="action-row">
-        <a class="button" href="{{ featured_presentation.file | relative_url }}">{{ featured_presentation.cta_label | default: "Download presentation" }}</a>
-        <a class="text-link" href="{{ '/blog/' | relative_url }}">Browse the blog</a>
+        <a class="button" href="{{ featured_presentation.file | relative_url }}">{{ featured_presentation.cta_label | default: "Download Presentation" }}</a>
+        <a class="text-link" href="{{ '/blog/' | relative_url }}">View All Blog Posts</a>
       </div>
     </div>
   </div>
@@ -233,8 +233,8 @@ permalink: /
       <h2>Bring deterministic network services to your science workflow</h2>
       <p>Talk with the SENSE team about orchestration needs, site policy, integration, and deployment.</p>
       <div class="action-row">
-        <a class="button" href="mailto:{{ site.email }}">Contact the SENSE team</a>
-        <a class="text-link" href="https://github.com/esnet/sense">Explore the source</a>
+        <a class="button" href="mailto:{{ site.email }}">Contact the SENSE Team</a>
+        <a class="text-link" href="https://github.com/esnet/sense">Explore the Source</a>
       </div>
     </div>
     <div>

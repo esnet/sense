@@ -1,5 +1,5 @@
 ---
-title: Export and restore SENSE-O configuration
+title: Export and Restore SENSE-O Configuration
 description: "Use the SENSE Portal to move selected settings, drivers, and service profiles between deployments."
 permalink: /docs/sense-o/operations/system-backup-and-restore/
 sidebar:

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
-  <title id="title">Title card for SENSE QoS on Layer 3 paths: finding the right hosts</title>
+  <title id="title">Title card for SENSE QoS on Layer 3 Paths: Finding the Right Hosts</title>
   <desc id="description">SENSE guide title card published November 24, 2026.</desc>
   <rect width="1200" height="675" fill="#005b96"/>
   <rect width="18" height="675" fill="#82dcff"/>
@@ -18,8 +18,8 @@
   <g font-family="'Familjen Grotesk', 'IBM Plex Sans', system-ui, sans-serif">
     <text x="82" y="104" fill="#82dcff" font-size="24" font-weight="600" letter-spacing="4">PRACTICAL GUIDE</text>
     <g fill="#ffffff" font-size="78" font-weight="600" letter-spacing="-1.5">
-      <text x="82" y="332" class="title">SENSE QoS on Layer 3 paths:</text>
-    <text x="82" y="416" class="title">finding the right hosts</text>
+      <text x="82" y="332" class="title">SENSE QoS on Layer 3 Paths:</text>
+    <text x="82" y="416" class="title">Finding the Right Hosts</text>
     </g>
     <line x1="82" y1="550" x2="770" y2="550" stroke="#82dcff" stroke-width="3"/>
     <text x="82" y="600" fill="#c9efff" font-size="26" font-weight="500">November 24, 2026</text>

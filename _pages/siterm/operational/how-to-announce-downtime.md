@@ -14,7 +14,7 @@ Announce planned or emergency downtime in the site's `FE/downtime.yaml` file in 
 
 The file tells SENSE consumers when a Frontend, Agent, or full site should stop receiving new requests. SENSE-O and AutoGOLE can use it to disable drivers, suppress or annotate alerts, and show why an endpoint is unavailable.
 
-## When to Use Downtime
+## When to use downtime
 
 Add an entry whenever a SENSE service will be unavailable or unstable and new requests should pause.
 
@@ -31,7 +31,7 @@ Examples include:
 
 If the site can still serve existing circuits but should not accept new requests, announce downtime for the affected service and explain that in `disable_reason`.
 
-## File Location
+## File location
 
 Each site with a Frontend directory should have:
 
@@ -48,7 +48,7 @@ NRM_CENIC/FE/downtime.yaml
 
 An empty file means there is no announced downtime.
 
-## File Format
+## File format
 
 The file has one top-level key: `downtimes`. This key maps to a list of downtime entries.
 
@@ -98,7 +98,7 @@ downtimes:
 `downfor`
 : List of consumers that should apply this downtime. Include the Orchestrator and monitoring systems that should stop sending new requests, disable a driver, or annotate alerting.
 
-## Example: Frontend Upgrade
+## Example: Frontend upgrade
 
 ```yaml
 downtimes:
@@ -114,7 +114,7 @@ downtimes:
       - autogolemon.nrp.edu
 ```
 
-## Example: Site Power Maintenance
+## Example: Site power maintenance
 
 ```yaml
 downtimes:
@@ -140,7 +140,7 @@ downtimes:
       - sense-o-dev.es.net
 ```
 
-## Example: Multiple Downtimes
+## Example: Multiple downtimes
 
 Keep every downtime record in the same list. Add a new entry for each event instead of removing an older entry.
 
@@ -168,7 +168,7 @@ downtimes:
       - sense-o-dev.es.net
 ```
 
-## Operational Guidance
+## Operational guidance
 
 Before downtime:
 

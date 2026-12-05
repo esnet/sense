@@ -24,7 +24,7 @@ SiteRM manages Arista switches running **EOS** (Extensible Operating System) thr
 
 ---
 
-## Ansible Inventory Configuration
+## Ansible inventory configuration
 
 ```yaml
 inventory:
@@ -45,7 +45,7 @@ inventory:
 
 ---
 
-## Facts Collection
+## Facts collection
 
 SiteRM runs these commands to collect topology and interface data from Arista EOS:
 
@@ -73,7 +73,7 @@ SiteRM extracts:
 - LLDP neighbors, including the remote hostname, port, and chassis ID used to stitch the topology
 - Running configuration: VRF definitions, port-channel configuration
 
-### Facts Subset Control (`ansparams.subset_config`)
+### Facts subset control (`ansparams.subset_config`)
 
 Facts run in this order: **`default` &rarr; `routing`**. You can disable either subset per host in `/etc/ansible-conf.yaml` under `inventory.<host>.ansparams.subset_config`. Set the subset name to `true` or `false`; omitted subsets stay enabled:
 
@@ -90,7 +90,7 @@ inventory:
 
 ---
 
-## VLAN Creation and Deletion
+## VLAN creation and deletion
 
 ### Create VLAN (example: VLAN 1798, VRF `lhcone`, ports `Ethernet31/1` and `Ethernet30/1`)
 
@@ -125,11 +125,11 @@ Deleting a VLAN on Arista EOS does not remove it from trunk ports. SiteRM theref
 
 ---
 
-## QoS Configuration
+## QoS configuration
 
 Arista EOS supports hardware-level QoS through class-map and policy-map configurations. SENSE applies per-VLAN traffic policing using the `SENSE_QOS` policy map.
 
-### QoS Setup (example: VLAN 3616 on `Ethernet12/1` and `Port-Channel502`, 50 Gbps guaranteed)
+### QoS setup (example: VLAN 3616 on `Ethernet12/1` and `Port-Channel502`, 50 Gbps guaranteed)
 
 ```bash
 # Create VLAN class-map
@@ -184,7 +184,7 @@ exit
 
 ---
 
-## Ping and Traceroute
+## Ping and traceroute
 
 SENSE can issue active probes from Arista EOS devices (requires IP assigned to a SENSE VLAN interface).
 
@@ -215,7 +215,7 @@ traceroute vrf lhcone ip 10.0.0.1
 
 ---
 
-## Switch Configuration in `main.yaml`
+## Switch configuration in `main.yaml`
 
 ```yaml
 aristaeos_s0:
@@ -235,7 +235,7 @@ aristaeos_s0:
 
 ---
 
-## Known Limitations and Notes
+## Known limitations and notes
 
 - Arista EOS does not support SENSE BGP control. Network routing to/from SENSE VLANs must be configured manually or via other automation tools.
 - There is a platform-enforced maximum police rate. The `max_policy_rate` site configuration parameter can be used to cap the maximum rate applied per class. Refer to Arista documentation for per-platform limits.
@@ -244,7 +244,7 @@ aristaeos_s0:
 
 ---
 
-## Useful Links
+## Useful links
 
 - [sense-aristaeos-collection GitHub](https://github.com/sdn-sense/sense-aristaeos-collection)
 - [Arista EOS Command Reference](https://www.arista.com/en/um-eos/eos-section-1-1-command-reference)

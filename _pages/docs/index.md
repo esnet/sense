@@ -1,20 +1,23 @@
 ---
-title: SENSE Documentation
-description: "Deployment, operations, and user guides for the SENSE ecosystem."
+title: SENSE Overview
+description: "See how SENSE works, learn how to request network services, and find deployment guides for SiteRM and SENSE-O."
 permalink: /docs/
 sidebar:
   nav: docs
 ---
+
+SENSE lets science workflows request network services across sites. See the [architecture]({{ '/architecture/' | relative_url }})
+to learn how the components work together.
 
 ## SiteRM
 
 Deploy and operate a Site Resource Manager at a participating site. The guides cover the Frontend, Agent, and Debugger,
 along with supported network devices and site troubleshooting. [SiteRM documentation]({{ '/docs/siterm/' | relative_url }})
 
-## SENSE-O and SENSE-P
+## SENSE-O
 
-Deploy and operate the SENSE Orchestrator (SENSE-O), or learn how users interact with it through the SENSE Portal
-(SENSE-P). [SENSE-O and portal documentation]({{ '/docs/sense-o/' | relative_url }})
+Deploy and operate the SENSE Orchestrator (SENSE-O) and learn how to request services through its web portal.
+[SENSE-O Documentation]({{ '/docs/sense-o/' | relative_url }})
 
 ## Using the SENSE network
 

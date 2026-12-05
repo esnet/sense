@@ -10,7 +10,7 @@ sidebar:
 ---
 
 <div class="archive-intro">
-  <p class="page-lede">Explore peer-reviewed work from the SENSE and SiteRM teams. Conference talks, release notes, and practical examples now appear together in the <a href="{{ '/blog/' | relative_url }}">SENSE Blog</a>.</p>
+  <p class="page-lede">Explore peer-reviewed work from the SENSE and SiteRM teams. Find conference talks, release notes, and practical examples in the <a href="{{ '/blog/' | relative_url }}">blog</a>.</p>
 </div>
 
 {% comment %}

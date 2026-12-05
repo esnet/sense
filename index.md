@@ -233,7 +233,7 @@ permalink: /
       <h2>Bring deterministic network services to your science workflow</h2>
       <p>Talk with the SENSE team about orchestration needs, site policy, integration, and deployment.</p>
       <div class="action-row">
-        <a class="button" href="mailto:{{ site.email }}">Contact the SENSE Team</a>
+        <a class="button" href="mailto:{{ site.email }}">Contact the Team</a>
         <a class="text-link" href="https://github.com/esnet/sense">Explore the Source</a>
       </div>
     </div>

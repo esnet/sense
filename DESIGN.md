@@ -8,7 +8,7 @@ Writing and page design rules. Apply them to every page, post, layout, and data 
 |-----------------------|----------------------------------|--------------------------------------------------------------------|
 | Site operator         | SiteRM guides, SiteRM releases   | Install, configure, upgrade, and troubleshoot SiteRM at their site |
 | Orchestrator operator | SENSE-O guides, SENSE-O releases | Deploy and run SENSE-O, Keycloak, and the portal                   |
-| Portal user           | SENSE-P guides, SENSE-O releases | Request and manage services in the SENSE Portal                    |
+| Portal user           | SENSE-O guides, SENSE-O releases | Request and manage services in the SENSE Portal                    |
 | Workflow developer    | Services, client articles        | Request services from code                                         |
 | Network engineer      | Device pages, architecture       | Know what SiteRM does on their platform                            |
 | Research community    | Home, articles, presentations    | Understand what SENSE does and where it runs                       |
@@ -19,8 +19,8 @@ Most readers arrive from search at a single page, partway through a task. Every 
 
 | Text                                                                                               | Case     | Examples                                                      |
 |----------------------------------------------------------------------------------------------------|----------|---------------------------------------------------------------|
-| Page and post `title:`, including presentation titles                                              | Title    | SENSE Documentation, Export and Restore SENSE-O Configuration |
-| Navigation: header, footer, sidebar sections and items                                             | Title    | SENSE Releases, Useful Links, Installation Guides             |
+| Page and post `title:`, including presentation titles                                              | Title    | SENSE Overview, Export and Restore SENSE-O Configuration      |
+| Navigation: header, footer, sidebar sections and items                                             | Title    | Releases, Useful Links, Installation Guides                   |
 | Buttons and standalone action links (`.button`, `.text-link`, `cta_label`)                         | Title    | View All Releases, Read Release Notes, Download PDF           |
 | Headings inside a page, including layout and home page sections and feature cards                  | Sentence | Before upgrading, Choose an import mode                       |
 | Body copy, inline links, table headers, captions, alt text, `description`, `summary`, `highlights` | Sentence | See the service request examples.                             |
@@ -52,7 +52,8 @@ Write labels in their final casing in Markdown, YAML, and HTML. Do not use CSS `
 
 - A link to a page uses that page's title. In a sidebar section, drop words the section heading already supplies
   (Frontend under Installation Guides). Top-level header items may use one word (Releases, Blog).
-- The same destination has the same label in the header, footer, sidebar, and cards. `/docs/` is SENSE Documentation.
+- The same destination has the same label in the header, footer, sidebar, and cards. `/docs/` is SENSE Overview.
+- Use short labels for ecosystem-wide topics such as Architecture and Releases. Keep product names on product-specific pages and links.
 - Start button and action-link labels with a verb (Read, View, Download, Install, Compare). Say what the reader gets:
   Read Release Notes, not Learn More.
 

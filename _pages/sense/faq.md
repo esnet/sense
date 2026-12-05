@@ -1,5 +1,5 @@
 ---
-title: "SENSE Frequently Asked Questions"
+title: "Frequently Asked Questions"
 summary: "Short answers about what SENSE does, how it treats other traffic, and who controls access."
 description: "Answers to common questions about SENSE: guaranteed bandwidth, effects on other traffic, access control, service profiles, operations, and support."
 layout: single
@@ -18,7 +18,7 @@ Science applications have had to treat the network as opaque. They cannot negoti
 
 ### What are the main components?
 
-The SENSE Orchestrator (SENSE-O), SENSE SSO for identity, Resource Managers for each domain, and RTMon for real-time monitoring. SiteRM is the Resource Manager that sites deploy. See [SENSE architecture]({{ '/architecture/' | relative_url }}).
+The SENSE Orchestrator (SENSE-O), SENSE SSO for identity, Resource Managers for each domain, and RTMon for real-time monitoring. SiteRM is the Resource Manager that sites deploy. See the [architecture]({{ '/architecture/' | relative_url }}).
 
 ### Does a domain have to run SENSE software?
 

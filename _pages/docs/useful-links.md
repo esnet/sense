@@ -8,7 +8,7 @@ sidebar:
   nav: "docs"
 ---
 
-## SENSE project
+## Project resources {#sense-project}
 
 | Resource | URL |
 |---|---|
@@ -16,12 +16,12 @@ sidebar:
 | SENSE Project Site | [https://sense.es.net/](https://sense.es.net/) |
 | AmSC-IRO / SENSE-O User Manual | [https://amsc-iro-docs-c88e53.gitlab.io/user-manual/index.html](https://amsc-iro-docs-c88e53.gitlab.io/user-manual/index.html) |
 | AmSC-IRO API Reference (OpenAPI) | [https://amsc-iro-docs-c88e53.gitlab.io/api-reference/index.html](https://amsc-iro-docs-c88e53.gitlab.io/api-reference/index.html) |
-| SENSE Monitoring Dashboard | [https://autogole-grafana.nrp-nautilus.io](https://autogole-grafana.nrp-nautilus.io) |
-| SENSE Email Contact | <sense-info@es.net> |
+| AutoGOLE Monitoring Dashboard | [https://autogole-grafana.nrp-nautilus.io](https://autogole-grafana.nrp-nautilus.io) |
+| Email Contact | <sense-info@es.net> |
 
 ---
 
-## SENSE code repositories
+## Project repositories {#sense-code-repositories}
 
 | Repository | Description | URL |
 |---|---|---|
@@ -39,7 +39,7 @@ sidebar:
 | helm-charts | Kubernetes Helm charts for SiteRM deployment | [https://github.com/sdn-sense/helm-charts](https://github.com/sdn-sense/helm-charts) |
 | rm-configs | Example site configuration files | [https://github.com/sdn-sense/rm-configs](https://github.com/sdn-sense/rm-configs) |
 | vpp-frr | VPP + FRR software router reference implementation | [https://github.com/sdn-sense/vpp-frr](https://github.com/sdn-sense/vpp-frr) |
-| SENSE documentation | This documentation site | [https://software.es.net/sense/](https://software.es.net/sense/) |
+| Documentation site | This website | [https://software.es.net/sense/](https://software.es.net/sense/) |
 
 ---
 

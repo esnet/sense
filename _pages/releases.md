@@ -1,6 +1,6 @@
 ---
 layout: release_archive
-title: "SENSE Releases"
+title: "Releases"
 description: "Release notes, upgrade guidance, and known issues for SiteRM and the SENSE Orchestrator."
 permalink: /releases/
 author_profile: false

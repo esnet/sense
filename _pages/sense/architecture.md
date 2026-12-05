@@ -1,5 +1,5 @@
 ---
-title: "SENSE Architecture"
+title: "Architecture"
 summary: "How one request from a science workflow becomes a network service that crosses many independently operated domains."
 description: "SENSE architecture: the orchestrator, resource managers, identity, and monitoring, and how a workflow request becomes a multi-domain network service."
 layout: single

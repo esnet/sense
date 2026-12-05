@@ -1,5 +1,5 @@
 ---
-title: "SENSE Services and Use Cases"
+title: "Services and Use Cases"
 summary: "The network services SENSE provisions, and the science communities and infrastructure projects that use them."
 description: "SENSE network services and use cases: Layer 2 and Layer 3 services, the Priority Network Service for LHC data, and AmSC resource orchestration."
 layout: single
@@ -49,7 +49,7 @@ Rucio uses the Priority Network Service to give authorized CMS and ATLAS users p
 
 The work is a collaboration among ESnet, UCSD/SDSC, Fermilab, Caltech, the Open Science Grid, CMS, ATLAS, several LHC Tier 2 sites, and the teams that develop and run Rucio, FTS, XRootD, and dCache. The service runs on production infrastructure at several US-CMS and US-ATLAS sites. ESnet's [High Energy Physics Network Requirements Review](https://www.es.net/assets/Uploads/20251001-HEP-RR-Final.pdf) (October 2025, section 6.11.2.7.3.5) records plans by both experiments to extend the SENSE/Rucio integration to all of their Tier 2 sites.
 
-Talks on this work are in the [SENSE Blog]({{ '/blog/' | relative_url }}), including the [productization roadmap]({{ '/blog/rucio-sense-productization-2026/' | relative_url }}) and the [ATLAS integration]({{ '/blog/atlas-sense-rucio-priority-transfers-chep-2026/' | relative_url }}).
+Talks on this work are in the [blog]({{ '/blog/' | relative_url }}), including the [productization roadmap]({{ '/blog/rucio-sense-productization-2026/' | relative_url }}) and the [ATLAS integration]({{ '/blog/atlas-sense-rucio-priority-transfers-chep-2026/' | relative_url }}).
 
 ### AmSC resource orchestration
 

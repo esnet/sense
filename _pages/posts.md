@@ -1,8 +1,8 @@
 ---
 layout: single
 permalink: /posts/
-title: "SENSE Blog"
-description: "The SENSE Blog brings together releases, presentations, and practical guides."
+title: "Blog"
+description: "Find release notes, conference presentations, and practical guides in the blog."
 ---
 
-This legacy route has moved. Browse the unified [SENSE Blog]({{ '/blog/' | relative_url }}) for releases, presentations, and practical guides.
+Browse the [blog]({{ '/blog/' | relative_url }}) for releases, presentations, and practical guides.

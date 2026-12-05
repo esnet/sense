@@ -3,7 +3,7 @@ main:
     url: /architecture/
   - title: "Services"
     url: /services/
-  - title: "SENSE Documentation"
+  - title: "SENSE Overview"
     url: /docs/
   - title: "Releases"
     url: /releases/
@@ -13,17 +13,17 @@ main:
 docs:
   - title: SENSE
     children:
-      - title: "SENSE Documentation"
+      - title: "SENSE Overview"
         url: /docs/
       - title: "SiteRM Documentation"
         url: /docs/siterm/
-      - title: "SENSE-O and SENSE-P Documentation"
+      - title: "SENSE-O Documentation"
         url: /docs/sense-o/
-      - title: "SENSE Architecture"
+      - title: "Architecture"
         url: /architecture/
-      - title: "SENSE Services and Use Cases"
+      - title: "Services and Use Cases"
         url: /services/
-      - title: "SENSE Frequently Asked Questions"
+      - title: "Frequently Asked Questions"
         url: /faq/
       - title: "A Practical Guide to SENSE Network Service Requests"
         url: /blog/sense-network-service-examples/
@@ -31,7 +31,7 @@ docs:
         url: /blog/sense-client-discovery-and-scheduling/
   - title: Project Resources
     children:
-      - title: "SENSE Releases"
+      - title: "Releases"
         url: /releases/
       - title: "Useful Links"
         url: /docs/useful-links/
@@ -41,7 +41,7 @@ docs:
 siterm:
   - title: SiteRM
     children:
-      - title: "SENSE Documentation"
+      - title: "SENSE Overview"
         url: /docs/
       - title: "SiteRM Documentation"
         url: /docs/siterm/
@@ -153,11 +153,11 @@ siterm:
         url: /docs/siterm/devices/nokia-sros/
 
 sense-o:
-  - title: SENSE-O and SENSE-P
+  - title: SENSE-O
     children:
-      - title: "SENSE Documentation"
+      - title: "SENSE Overview"
         url: /docs/
-      - title: "SENSE-O and SENSE-P Documentation"
+      - title: "SENSE-O Documentation"
         url: /docs/sense-o/
       - title: "SENSE-O Releases"
         url: /releases/sense-o/

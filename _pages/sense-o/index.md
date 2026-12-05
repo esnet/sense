@@ -1,5 +1,5 @@
 ---
-title: SENSE-O and SENSE-P Documentation
+title: SENSE-O Documentation
 description: "Deploy and operate the SENSE Orchestrator and its portal."
 permalink: /docs/sense-o/
 sidebar:
@@ -7,7 +7,7 @@ sidebar:
 ---
 
 The SENSE Orchestrator (SENSE-O) coordinates end-to-end network services across participating domains.
-The SENSE Portal (SENSE-P) is the web interface for requesting services and administering the Orchestrator.
+Its web interface, the SENSE Portal (SENSE-P), lets you request services and administer SENSE-O.
 
 ## Deploy and operate
 

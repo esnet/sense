@@ -234,7 +234,7 @@ If one VLAN on such a port runs at almost 400 Gbps, no policer was active for th
 ## What QoS does not promise
 
 - QoS decides who gets the link when it is busy, and it sets a ceiling. A slow disk or an untuned host stays slow.
-- A class is enforced only where the equipment supports it. The [device table]({{ '/getting-started/install-supported-network-devices/' | relative_url }}) lists what SiteRM can configure. Provider networks apply their own rules for the same class.
+- A class is enforced only where the equipment supports it. The [device table]({{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}) lists what SiteRM can configure. Provider networks apply their own rules for the same class.
 - The class and the capacity in the request set the limits. A speed in the circuit name has no effect.
 
 ## Check these before you compare speeds
@@ -247,4 +247,4 @@ If one VLAN on such a port runs at almost 400 Gbps, no policer was active for th
 
 When you compare two technologies, for example SENSE with a static VLAN or an ACL redirect, use the same QoS setting on both. Otherwise the test measures the policer.
 
-The [Quality of Service page]({{ '/operational/quality-of-service/' | relative_url }}) and the [Arista EOS page]({{ '/devices/arista-eos/' | relative_url }}) have the operational details, and the [request guide]({{ '/blog/sense-network-service-examples/' | relative_url }}) shows complete requests.
+The [Quality of Service page]({{ '/docs/siterm/operational/quality-of-service/' | relative_url }}) and the [Arista EOS page]({{ '/docs/siterm/devices/arista-eos/' | relative_url }}) have the operational details, and the [request guide]({{ '/blog/sense-network-service-examples/' | relative_url }}) shows complete requests.

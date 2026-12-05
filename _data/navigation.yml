@@ -4,7 +4,7 @@ main:
   - title: "Services"
     url: /services/
   - title: "Documentation"
-    url: /install-quick-start/
+    url: /docs/
   - title: "Releases"
     url: /releases/
   - title: "Blog"
@@ -13,6 +13,12 @@ main:
 docs:
   - title: SENSE
     children:
+      - title: "Documentation home"
+        url: /docs/
+      - title: "SiteRM"
+        url: /docs/siterm/
+      - title: "SENSE-O and SENSE-P"
+        url: /docs/sense-o/
       - title: "Architecture"
         url: /architecture/
       - title: "Services and Use Cases"
@@ -23,118 +29,147 @@ docs:
         url: /blog/sense-network-service-examples/
       - title: "Client Recipes"
         url: /blog/sense-client-discovery-and-scheduling/
-  - title: SiteRM Getting Started
+  - title: Project resources
     children:
-      - title: "Stable Release: 1.6.5"
-        url: /docs/stable-release/
-      - title: "Quick Start"
-        url: /install-quick-start/
-      - title: "Supported Network Devices"
-        url: /getting-started/install-supported-network-devices/
-      - title: "L3 Deployment Example"
-        url: /getting-started/l3-deployment-example/
-
-  - title: SiteRM Customization
-    children:
-      - title: "Configuration Layout"
-        url: "/customization/configuration-layout/"
-      - title: "Frontend Configuration"
-        url: "/customization/configuration-frontend/"
-      - title: "Agent Configuration"
-        url: "/customization/configuration-agent/"
-      - title: "Debugger Configuration"
-        url: "/customization/configuration-debugger/"
-      - title: "Advanced Frontend Configuration"
-        url: "/customization/configuration-advanced/"
-      - title: "Authentication"
-        url: "/customization/authentication/"
-      - title: "Enable Switch Control"
-        url: "/customization/enable-switch-control/"
-
-  - title: "SiteRM Installation Guides"
-    children:
-      - title: "Frontend"
-        url: /main-install/frontend/
-      - title: "Agent"
-        url: /main-install/agent/
-      - title: "Debugger"
-        url: /main-install/debugger/
-      - title: "Node Exporter"
-        url: /main-install/node-exporter/
-    
-  - title: "SiteRM Update Guides"
-    children:
-      - title: "Frontend"
-        url: /main-update/frontend/
-      - title: "Agent"
-        url: /main-update/agent/
-      - title: "Debugger"
-        url: /main-update/debugger/
-      - title: "Node Exporter"
-        url: /main-update/node-exporter/
-
-  - title: "SiteRM Optional Installation"
-    children:
-      - title: "Software Router (FRR)"
-        url: /optional-install/software-based-router/
-      - title: "Software Router (FRR + DPDK)"
-        url: /optional-install/software-based-router-dpdk/
-      - title: "Custom SNMP Exporter"
-        url: /optional-install/custom-snmp-exporter/
-      - title: "DSCP Marking Tool"
-        url: /optional-install/dscp-marking/
-      - title: "QoS Only Service (siterm-qos)"
-        url: /optional-install/siterm-qos/
-      - title: "Node Exporter Security"
-        url: /optional-install/node-exporter-security/
-
-  - title: SiteRM Operational Guides
-    children:
-      - title: "SiteRM Operations"
-        url: /operational/siterm-operations/
-      - title: "Topology View"
-        url: /operational/topology-view/
-      - title: "How to Announce Downtime"
-        url: /operational/how-to-announce-downtime/
-      - title: "Common Issues"
-        url: /operational/common-issues/
-      - title: "Error Code Reference (exccode)"
-        url: /operational/error-codes/
-      - title: "Quality of Service (QoS)"
-        url: /operational/quality-of-service/
-      - title: "Manual Testing: Network Control (VLAN)"
-        url: /operational/manual-testing-network-control/
-
-  - title: "SiteRM Network Devices"
-    children:
-      - title: "Supported Devices Overview"
-        url: /getting-started/install-supported-network-devices/
-      - title: "Dell EMC OS 9"
-        url: /devices/dell-os9/
-      - title: "Dell EMC OS 10"
-        url: /devices/dell-os10/
-      - title: "Arista EOS"
-        url: /devices/arista-eos/
-      - title: "Juniper Junos"
-        url: /devices/juniper-junos/
-      - title: "Cisco Nexus 9/10"
-        url: /devices/cisco-nexus/
-      - title: "Azure SONiC"
-        url: /devices/azure-sonic/
-      - title: "FRRouting (FRR)"
-        url: /devices/frr/
-      - title: "FreeRTR"
-        url: /devices/freertr/
-      - title: "Nokia SR-OS"
-        url: /devices/nokia-sros/
-
-  - title: Extras
-    children:
-      - title: "Blog"
-        url: /blog/
-      - title: "Release Archive"
+      - title: "Release tracker"
         url: /releases/
       - title: "Useful Links"
         url: /docs/useful-links/
       - title: "Selected Publications"
         url: /docs/publications/
+
+siterm:
+  - title: SiteRM
+    children:
+      - title: "Documentation home"
+        url: /docs/
+      - title: "SiteRM overview"
+        url: /docs/siterm/
+      - title: "Release notes"
+        url: /releases/siterm/
+  - title: Getting Started
+    children:
+      - title: "Stable Release"
+        url: /docs/siterm/stable-release/
+      - title: "Quick Start"
+        url: /docs/siterm/install-quick-start/
+      - title: "Supported Network Devices"
+        url: /docs/siterm/getting-started/install-supported-network-devices/
+      - title: "L3 Deployment Example"
+        url: /docs/siterm/getting-started/l3-deployment-example/
+
+  - title: Customization
+    children:
+      - title: "Configuration Layout"
+        url: "/docs/siterm/customization/configuration-layout/"
+      - title: "Frontend Configuration"
+        url: "/docs/siterm/customization/configuration-frontend/"
+      - title: "Agent Configuration"
+        url: "/docs/siterm/customization/configuration-agent/"
+      - title: "Debugger Configuration"
+        url: "/docs/siterm/customization/configuration-debugger/"
+      - title: "Advanced Frontend Configuration"
+        url: "/docs/siterm/customization/configuration-advanced/"
+      - title: "Authentication"
+        url: "/docs/siterm/customization/authentication/"
+      - title: "Enable Switch Control"
+        url: "/docs/siterm/customization/enable-switch-control/"
+
+  - title: "Installation Guides"
+    children:
+      - title: "Frontend"
+        url: /docs/siterm/main-install/frontend/
+      - title: "Agent"
+        url: /docs/siterm/main-install/agent/
+      - title: "Debugger"
+        url: /docs/siterm/main-install/debugger/
+      - title: "Node Exporter"
+        url: /docs/siterm/main-install/node-exporter/
+
+  - title: "Update Guides"
+    children:
+      - title: "Frontend"
+        url: /docs/siterm/main-update/frontend/
+      - title: "Agent"
+        url: /docs/siterm/main-update/agent/
+      - title: "Debugger"
+        url: /docs/siterm/main-update/debugger/
+      - title: "Node Exporter"
+        url: /docs/siterm/main-update/node-exporter/
+
+  - title: "Optional Installation"
+    children:
+      - title: "Software Router (FRR)"
+        url: /docs/siterm/optional-install/software-based-router/
+      - title: "Software Router (FRR + DPDK)"
+        url: /docs/siterm/optional-install/software-based-router-dpdk/
+      - title: "Custom SNMP Exporter"
+        url: /docs/siterm/optional-install/custom-snmp-exporter/
+      - title: "DSCP Marking Tool"
+        url: /docs/siterm/optional-install/dscp-marking/
+      - title: "QoS Only Service (siterm-qos)"
+        url: /docs/siterm/optional-install/siterm-qos/
+      - title: "Node Exporter Security"
+        url: /docs/siterm/optional-install/node-exporter-security/
+
+  - title: Operational Guides
+    children:
+      - title: "SiteRM Operations"
+        url: /docs/siterm/operational/siterm-operations/
+      - title: "Topology View"
+        url: /docs/siterm/operational/topology-view/
+      - title: "How to Announce Downtime"
+        url: /docs/siterm/operational/how-to-announce-downtime/
+      - title: "Common Issues"
+        url: /docs/siterm/operational/common-issues/
+      - title: "Error Code Reference (exccode)"
+        url: /docs/siterm/operational/error-codes/
+      - title: "Quality of Service (QoS)"
+        url: /docs/siterm/operational/quality-of-service/
+      - title: "Manual Testing: Network Control (VLAN)"
+        url: /docs/siterm/operational/manual-testing-network-control/
+
+  - title: "Network Devices"
+    children:
+      - title: "Supported Devices Overview"
+        url: /docs/siterm/getting-started/install-supported-network-devices/
+      - title: "Dell EMC OS 9"
+        url: /docs/siterm/devices/dell-os9/
+      - title: "Dell EMC OS 10"
+        url: /docs/siterm/devices/dell-os10/
+      - title: "Arista EOS"
+        url: /docs/siterm/devices/arista-eos/
+      - title: "Juniper Junos"
+        url: /docs/siterm/devices/juniper-junos/
+      - title: "Cisco Nexus 9/10"
+        url: /docs/siterm/devices/cisco-nexus/
+      - title: "Azure SONiC"
+        url: /docs/siterm/devices/azure-sonic/
+      - title: "FRRouting (FRR)"
+        url: /docs/siterm/devices/frr/
+      - title: "FreeRTR"
+        url: /docs/siterm/devices/freertr/
+      - title: "Nokia SR-OS"
+        url: /docs/siterm/devices/nokia-sros/
+
+sense-o:
+  - title: SENSE-O and SENSE-P
+    children:
+      - title: "Documentation home"
+        url: /docs/
+      - title: "SENSE-O and portal overview"
+        url: /docs/sense-o/
+      - title: "Release notes"
+        url: /releases/sense-o/
+  - title: Deployment and configuration
+    children:
+      - title: "Kubernetes installation"
+        url: /docs/sense-o/installation/kubernetes/
+      - title: "Keycloak realm"
+        url: /docs/sense-o/configuration/keycloak/
+  - title: Operations
+    children:
+      - title: "Portal users and roles"
+        url: /docs/sense-o/operations/user-administration/
+      - title: "System backup and restore"
+        url: /docs/sense-o/operations/system-backup-and-restore/

@@ -207,7 +207,7 @@ urn:ogf:network:transit.example.net:2026   java:module/NSIDriver      PLUGGED   
 
 The list includes unplugged and disabled drivers. Only `PLUGGED` drivers feed the topology that requests are computed against; `client.request("GET", "/driver/active")` returns just their topology URIs.
 
-Inside a site, SiteRM talks to network devices through a backend plugin set in the site's configuration in [rm-configs](https://github.com/sdn-sense/rm-configs). `plugin: ansible` pushes configuration through the SENSE Ansible collections (`sense.dellos10`, `sense.sonic`, `sense.junos`, and the others on the [supported network devices]({{ '/getting-started/install-supported-network-devices/' | relative_url }}) page). `plugin: raw` reads the switch description from YAML files and does not configure a device. A quick way to see which backend each site uses is to search a local checkout:
+Inside a site, SiteRM talks to network devices through a backend plugin set in the site's configuration in [rm-configs](https://github.com/sdn-sense/rm-configs). `plugin: ansible` pushes configuration through the SENSE Ansible collections (`sense.dellos10`, `sense.sonic`, `sense.junos`, and the others on the [supported network devices]({{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}) page). `plugin: raw` reads the switch description from YAML files and does not configure a device. A quick way to see which backend each site uses is to search a local checkout:
 
 ```bash
 git clone https://github.com/sdn-sense/rm-configs.git
@@ -288,7 +288,7 @@ Like the name lookup, the query fails with an HTTP 500 error when it matches not
 
 ### Use the portal
 
-The [SENSE portal](https://sense.es.net/) shows the same model with names and VLAN ranges. It is the fastest way to browse when you do not know what to look for, and the SiteRM [topology view]({{ '/operational/topology-view/' | relative_url }}) shows the site's side of it.
+The [SENSE portal](https://sense.es.net/) shows the same model with names and VLAN ranges. It is the fastest way to browse when you do not know what to look for, and the SiteRM [topology view]({{ '/docs/siterm/operational/topology-view/' | relative_url }}) shows the site's side of it.
 
 ## Find address pools
 

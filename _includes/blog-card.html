@@ -11,6 +11,7 @@
   {% assign blog_type = "Update" %}
 {% endif %}
 {% assign blog_summary = blog_post.summary | default: blog_post.description | default: blog_post.excerpt %}
+{% assign blog_product = site.data.products[blog_post.product] %}
 
 <article class="blog-card{% if blog_post.cover %} blog-card--with-image{% endif %}" data-blog-entry data-published="{{ blog_post.date | date: '%Y-%m-%d' }}">
   {% if blog_post.cover %}
@@ -23,7 +24,7 @@
     <p class="blog-card__meta card-meta meta-list">
       <span class="blog-card__type">{{ blog_type }}</span>
       <time datetime="{{ blog_post.date | date_to_xmlschema }}">{{ blog_post.date | date: "%B %-d, %Y" }}</time>
-      {% if blog_post.version %}<span>SiteRM {{ blog_post.version }}</span>{% endif %}
+      {% if blog_product %}<span>{{ blog_product.name }} {{ blog_post.version }}</span>{% endif %}
       {% if blog_post.event %}<span>{{ blog_post.event }}</span>{% endif %}
     </p>
 

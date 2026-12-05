@@ -75,29 +75,68 @@ required_outputs = %w[
   feed.xml
   sitemap.xml
   releases/index.html
+  releases/sense-o/index.html
+  releases/siterm/index.html
   blog/index.html
   blog/page/2/index.html
   blog/page/3/index.html
+  blog/page/4/index.html
   blog/sense-network-service-examples/index.html
   guides/sense-network-service-examples/index.html
-  docs/release-notes/index.html
-  docs/stable-release/index.html
+  docs/index.html
+  docs/sense-o/index.html
+  docs/sense-o/configuration/keycloak/index.html
+  docs/sense-o/installation/kubernetes/index.html
+  docs/sense-o/operations/system-backup-and-restore/index.html
+  docs/sense-o/operations/user-administration/index.html
+  docs/siterm/index.html
+  docs/siterm/stable-release/index.html
+  docs/siterm/install-quick-start/index.html
+  docs/siterm/operational/siterm-operations/index.html
   docs/publications/index.html
-  install-quick-start/index.html
-  operational/siterm-operations/index.html
 ].freeze
 
 required_outputs.each do |relative_path|
   errors << "missing required output: #{relative_path}" unless site.join(relative_path).file?
 end
 
-release_articles = site.glob("releases/**/index.html").reject { |path| path == site.join("releases/index.html") }
-errors << "expected at least six rendered release articles" if release_articles.length < 6
+release_counts = { "siterm" => 17, "sense-o" => 6 }.freeze
+release_articles = site.glob("releases/*/*/index.html")
+if release_articles.length != release_counts.values.sum
+  errors << "expected #{release_counts.values.sum} rendered release articles, found #{release_articles.length}"
+end
+
+stream_path = site.join("releases/index.html")
+if stream_path.file?
+  stream = Nokogiri::HTML(stream_path.read).css("[data-release-product]")
+  stream_dates = stream.map { |entry| entry.at_css("time")&.[]("datetime").to_s }
+  unless stream_dates.each_cons(2).all? { |newer, older| newer >= older }
+    errors << "releases/index.html: expected newest releases first"
+  end
+
+  product_counts = stream.map { |entry| entry["data-release-product"] }.tally
+  errors << "releases/index.html: unexpected release counts #{product_counts.inspect}" unless product_counts == release_counts
+
+  release_counts.each_key do |product|
+    path = site.join("releases/#{product}/index.html")
+    next unless path.file?
+
+    expected_links = stream.select { |entry| entry["data-release-product"] == product }.map do |entry|
+      entry.at_css(".release-card__title a")&.[]("href")
+    end
+    archive = Nokogiri::HTML(path.read)
+    links = archive.css(".release-card__title a").map { |link| link["href"] }
+    unless links == expected_links && links.all? { |link| link.start_with?("#{SiteConfig::BASE}/releases/#{product}/") }
+      errors << "#{path.relative_path_from(site)}: expected only #{product} releases in stream order"
+    end
+  end
+end
 
 blog_pages = {
   "blog/index.html" => 10,
   "blog/page/2/index.html" => 10,
-  "blog/page/3/index.html" => 9
+  "blog/page/3/index.html" => 10,
+  "blog/page/4/index.html" => 5
 }.freeze
 
 blog_links = []
@@ -143,7 +182,10 @@ blog_pages.each do |relative_path, expected_count|
   blog_links.concat(entries.filter_map { |entry| entry.at_css(".blog-card__title a")&.[]("href") })
 end
 
-errors << "expected 29 unique blog entries, found #{blog_links.uniq.length}" unless blog_links.length == 29 && blog_links.uniq.length == 29
+expected_blog_entries = blog_pages.values.sum
+unless blog_links.length == expected_blog_entries && blog_links.uniq.length == expected_blog_entries
+  errors << "expected #{expected_blog_entries} unique blog entries, found #{blog_links.uniq.length}"
+end
 
 blog_links.uniq.each do |href|
   relative_output = SiteConfig.site_path(href).to_s.delete_prefix("/")
@@ -170,7 +212,8 @@ end
 pagination_contracts = {
   "blog/index.html" => { "next" => "#{SiteConfig::BASE}/blog/page/2/" },
   "blog/page/2/index.html" => { "prev" => "#{SiteConfig::BASE}/blog/", "next" => "#{SiteConfig::BASE}/blog/page/3/" },
-  "blog/page/3/index.html" => { "prev" => "#{SiteConfig::BASE}/blog/page/2/" }
+  "blog/page/3/index.html" => { "prev" => "#{SiteConfig::BASE}/blog/page/2/", "next" => "#{SiteConfig::BASE}/blog/page/4/" },
+  "blog/page/4/index.html" => { "prev" => "#{SiteConfig::BASE}/blog/page/3/" }
 }.freeze
 
 pagination_contracts.each do |relative_path, links|

@@ -277,6 +277,7 @@ code, kbd, pre, samp { font-family: var(--font-outlier); }
 
 /* Releases and articles */
 .archive-intro { max-width: var(--measure); margin-block-end: var(--space-xl); color: var(--color-ink-2); }
+.release-filters + .archive-intro { margin-block-start: var(--space-lg); }
 .page-lede { max-width: 62ch; color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; }
 .release-article, .article { padding-block: var(--space-2xl) var(--section-gap-s); }
 .release-highlights { margin-block-end: var(--space-xl); padding-block: var(--space-lg); border-block: var(--rule-hair) solid var(--color-ink); }

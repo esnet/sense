@@ -22,7 +22,7 @@ The SENSE Orchestrator (SENSE-O), SENSE SSO for identity, Resource Managers for 
 
 ### Does a domain have to run SENSE software?
 
-Only if it has no control interface SENSE can use. The Orchestrator has embedded drivers for NSI domains such as ESnet OSCARS, Internet2 AL2S, FABRIC, Layer 3 VPN services, and commercial clouds. Sites that need a Resource Manager deploy [SiteRM]({{ '/install-quick-start/' | relative_url }}).
+Only if it has no control interface SENSE can use. The Orchestrator has embedded drivers for NSI domains such as ESnet OSCARS, Internet2 AL2S, FABRIC, Layer 3 VPN services, and commercial clouds. Sites that need a Resource Manager deploy [SiteRM]({{ '/docs/siterm/install-quick-start/' | relative_url }}).
 
 ## Services
 
@@ -82,7 +82,7 @@ A SENSE service manager builds the profile and delegates it to the user. Fields 
 
 ### How do I get an account or deploy SiteRM?
 
-Write to [{{ site.email }}](mailto:{{ site.email }}). The [AmSC-IRO / SENSE-O user manual](https://amsc-iro-docs-c88e53.gitlab.io/user-manual/index.html) covers account requests and the web portal. Sites can read the [SiteRM quick installation]({{ '/install-quick-start/' | relative_url }}) first.
+Write to [{{ site.email }}](mailto:{{ site.email }}). The [AmSC-IRO / SENSE-O user manual](https://amsc-iro-docs-c88e53.gitlab.io/user-manual/index.html) covers account requests and the web portal. Sites can read the [SiteRM quick installation]({{ '/docs/siterm/install-quick-start/' | relative_url }}) first.
 
 ### Where is the software?
 

@@ -1,12 +1,18 @@
 ---
 layout: default
 ---
+{% assign product = site.data.products[page.product] %}
+{% assign product_archive = '/releases/' | append: page.product | append: '/' %}
 <header class="page-hero page-hero--compact release-hero">
     <div class="site-container page-hero__content">
       <h1>{{ page.title }}</h1>
       <p class="page-hero__lede">{{ page.summary }}</p>
       <div class="release-meta">
-        <span class="status-pill">{{ page.status | default: "Production release" }}</span>
+        {% if page.version == product.stable_version %}
+          <span class="status-pill">Current stable release</span>
+        {% elsif page.status %}
+          <span class="status-pill">{{ page.status }}</span>
+        {% endif %}
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       </div>
     </div>
@@ -35,7 +41,10 @@ layout: default
     </div>
 
     <footer class="release-footer">
-      <a class="button button--secondary" href="{{ page.release_url }}">View the {{ page.version }} source tag</a>
+      {% if page.release_url %}
+        <a class="button button--secondary" href="{{ page.release_url }}">View the {{ page.version }} source tag</a>
+      {% endif %}
+      <a class="text-link" href="{{ product_archive | relative_url }}">{{ product.name }} releases</a>
       <a class="text-link" href="{{ '/releases/' | relative_url }}">All releases</a>
     </footer>
   </article>

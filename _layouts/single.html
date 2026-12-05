@@ -8,8 +8,9 @@ layout: default
   </div>
 </header>
 
-<div class="shell page-shell{% if page.sidebar.nav == 'docs' %} has-sidebar{% endif %}">
-  {% if page.sidebar.nav == 'docs' %}{% include docs-sidebar.html %}{% endif %}
+{% assign sidebar_sections = site.data.navigation[page.sidebar.nav] %}
+<div class="shell page-shell{% if sidebar_sections %} has-sidebar{% endif %}">
+  {% if sidebar_sections %}{% include docs-sidebar.html sections=sidebar_sections %}{% endif %}
   <article class="prose page-content">
     {{ content }}
   </article>

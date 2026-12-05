@@ -14,7 +14,11 @@ with docs pages, release posts, and articles.
 Each product's docs-impact skill (SENSE-O: `sense-docs-impact` in StackV) files one issue here per release: release
 post content (unformatted), outdated pages with suggested text, and gaps with quoted evidence. Apply them in this
 repository's style; write a page for a gap only from verified source. The skills read this file to find pages and
-release-post templates, so keep those locations stated here. Only SiteRM has a release-post shape so far (below).
+release-post templates, so keep these locations stated here.
+
+- Pages directory: `_pages/`. SiteRM guides are in `_pages/siterm/`; SENSE-O and SENSE-P guides are in `_pages/sense-o/`.
+- Release posts directory: `_posts/`. SENSE-O release post template: `templates/sense-o-release.md`.
+- Use `_posts/2026-11-02-siterm-1.6.5.md` as the SiteRM release post example.
 
 ## Commands
 
@@ -31,16 +35,19 @@ CI builds every PR and deploys `_site` from `main`.
 
 ## Site architecture
 
-- `_pages/` pages set explicit permalinks, which are public URLs: keep an old one with `redirect_from` when moving.
-- The docs sidebar is hand-maintained in `_data/navigation.yml`; a new page needs an entry.
-- `_posts/` mixes release posts (`layout: release`, `permalink: /releases/<version>/`, "Before upgrading" section) and
-  articles (`layout: article`, `/blog/<slug>/`, excerpt at `<!--more-->`). Every post needs a local cover;
+- `_pages/` pages set explicit permalinks. The ecosystem docs hub is `/docs/`; guides use `/docs/<product>/...`.
+  Preserve established public URLs with `redirect_from` when moving them. Legacy redirects for the initial product
+  reorganization are deferred.
+- The docs sidebars are hand-maintained in `_data/navigation.yml`; add new guides under the corresponding product.
+- `_posts/` mixes release posts (`layout: release`, `categories: [releases]`, `product: <product>`,
+  `permalink: /releases/<product>/<version>/`) and articles (`layout: article`, `/blog/<slug>/`, excerpt at
+  `<!--more-->`). Every post needs a local cover;
   `scripts/generate-blog-covers.rb` makes title cards.
 - The site is served under `/sense/` (`baseurl`), so link internally with `{{ '/path/' | relative_url }}`; a bare
   `/path/` breaks.
 - Root files that are not site content, such as this one, go in `exclude` in `_config.yml`, or Jekyll publishes them.
 - `scripts/validate-site-build.rb` hard-codes the required routes, blog entry counts per page, the newest post's title,
   and the presentation count. Update it with any post or route change.
-- Release handling assumes SiteRM is the only product: `/releases/<version>/`, `current_release` in `_config.yml`,
-  `/docs/stable-release/`, the home page's latest release, and the "SiteRM ..." nav groups. Adding another product's
-  releases needs a team decision on structure, not a post dropped into that namespace.
+- `/releases/` is the shared chronological release tracker. `/releases/<product>/` filters it by product.
+  `_data/products.yml` defines display names and any explicitly maintained `stable_version` values. The SiteRM stable
+  release page is `/docs/siterm/stable-release/`.

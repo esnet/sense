@@ -74,7 +74,7 @@ A Resource Manager can run inside the Orchestrator as an embedded driver or as a
 
 ### Site Resource Manager (SiteRM)
 
-SiteRM is the SENSE-native Resource Manager that runs at a site. It controls top-of-rack switches and data mover servers for VLANs, private BGP, and QoS. Site personnel own and operate it. Most of the documentation on this website covers SiteRM: start with the [SiteRM quick installation]({{ '/install-quick-start/' | relative_url }}) or the list of [supported network devices]({{ '/getting-started/install-supported-network-devices/' | relative_url }}).
+SiteRM is the SENSE-native Resource Manager that runs at a site. It controls top-of-rack switches and data mover servers for VLANs, private BGP, and QoS. Site personnel own and operate it. Most of the documentation on this website covers SiteRM: start with the [SiteRM quick installation]({{ '/docs/siterm/install-quick-start/' | relative_url }}) or the list of [supported network devices]({{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}).
 
 ### Real-time monitoring (RTMon)
 

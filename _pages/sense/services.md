@@ -23,7 +23,7 @@ The [service request guide]({{ '/blog/sense-network-service-examples/' | relativ
 
 ### Bandwidth classes
 
-A service can be best effort, soft capped, or hard capped. Best effort is enough in many cases and is expected to be the most common request. Enforcement depends on the capabilities and policy of every domain on the path. [Quality of Service]({{ '/operational/quality-of-service/' | relative_url }}) describes what SiteRM does at a site.
+A service can be best effort, soft capped, or hard capped. Best effort is enough in many cases and is expected to be the most common request. Enforcement depends on the capabilities and policy of every domain on the path. [Quality of Service]({{ '/docs/siterm/operational/quality-of-service/' | relative_url }}) describes what SiteRM does at a site.
 
 ## Priority Network Service
 

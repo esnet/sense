@@ -24,7 +24,7 @@ permalink: /
       <p class="lead">SENSE gives science applications a way to request, provision, monitor, and troubleshoot network services across sites and administrative domains.</p>
       <div class="action-row">
         <a class="button button-primary" href="{{ '/architecture/' | relative_url }}">Explore the architecture</a>
-        <a class="button" href="{{ '/install-quick-start/' | relative_url }}">Deploy SiteRM</a>
+        <a class="button" href="{{ '/docs/' | relative_url }}">Browse documentation</a>
       </div>
     </div>
     <figure class="service-diagram home-hero-diagram">
@@ -131,16 +131,16 @@ permalink: /
       <figcaption>SiteRM Frontend topology view of T2_US_Caltech.</figcaption>
     </figure>
     <ul class="service-rows">
-      <li><h3>Frontend</h3><p>Publishes the site resource model, evaluates deltas, coordinates provisioning, and exposes the control and visibility API.</p><a class="text-link" href="{{ '/main-install/frontend/' | relative_url }}">Install the Frontend</a></li>
-      <li><h3>Agent</h3><p>Reports host and interface state, then applies approved VLAN, IP, routing, DSCP, and QoS changes on managed systems.</p><a class="text-link" href="{{ '/main-install/agent/' | relative_url }}">Install an Agent</a></li>
-      <li><h3>Debugger</h3><p>Runs authorized tests such as ping, traceroute, iPerf, FDT, and packet capture to investigate end-to-end behavior.</p><a class="text-link" href="{{ '/main-install/debugger/' | relative_url }}">Install the Debugger</a></li>
+      <li><h3>Frontend</h3><p>Publishes the site resource model, evaluates deltas, coordinates provisioning, and exposes the control and visibility API.</p><a class="text-link" href="{{ '/docs/siterm/main-install/frontend/' | relative_url }}">Install the Frontend</a></li>
+      <li><h3>Agent</h3><p>Reports host and interface state, then applies approved VLAN, IP, routing, DSCP, and QoS changes on managed systems.</p><a class="text-link" href="{{ '/docs/siterm/main-install/agent/' | relative_url }}">Install an Agent</a></li>
+      <li><h3>Debugger</h3><p>Runs authorized tests such as ping, traceroute, iPerf, FDT, and packet capture to investigate end-to-end behavior.</p><a class="text-link" href="{{ '/docs/siterm/main-install/debugger/' | relative_url }}">Install the Debugger</a></li>
     </ul>
     <div class="platform-panel">
       <div>
         <h3>One control plane across network platforms</h3>
         <p>SiteRM uses a shared resource model and vendor-specific backends to collect state and apply supported services across production and software-based network systems.</p>
         <div class="action-row">
-          <a class="text-link" href="{{ '/getting-started/install-supported-network-devices/' | relative_url }}">Compare supported capabilities</a>
+          <a class="text-link" href="{{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}">Compare supported capabilities</a>
         </div>
       </div>
       <ul class="vendor-cloud" aria-label="Supported production network platforms">
@@ -181,14 +181,13 @@ permalink: /
 <section class="section section-tint" id="releases">
   <div class="shell">
     <div class="section-head">
-      <h2>Recent SiteRM releases</h2>
-      <p>Each release article summarizes operational impact, upgrade notes, supported platforms, and the source tag.</p>
+      <h2>Recent SENSE releases</h2>
     </div>
     <div class="release-lead">
-      <p class="release-version"><small>Current stable release</small>{{ latest_release.version }}</p>
+      <p class="release-version"><small>{{ site.data.products[latest_release.product].name }}</small>{{ latest_release.version }}</p>
       <div>
         <h3>{{ latest_release.summary }}</h3>
-        <p class="release-meta">SiteRM {{ latest_release.version }}, published {{ latest_release.date | date: "%B %-d, %Y" }}</p>
+        <p class="release-meta">Published {{ latest_release.date | date: "%B %-d, %Y" }}</p>
         {% if latest_release.highlights %}
         <ul>
           {% for highlight in latest_release.highlights %}<li>{{ highlight }}</li>{% endfor %}
@@ -196,13 +195,12 @@ permalink: /
         {% endif %}
         <div class="action-row">
           <a class="button" href="{{ latest_release.url | relative_url }}">Read the release notes</a>
-          <a class="text-link" href="{{ '/main-update/frontend/' | relative_url }}">Upgrade SiteRM</a>
         </div>
       </div>
     </div>
     {% if releases.size > 1 %}
     <div class="release-list">
-      {% for release in releases offset: 1 limit: 2 %}{% include release-card.html release=release %}{% endfor %}
+      {% for release in releases offset: 1 limit: 2 %}{% include release-card.html release=release heading='h3' %}{% endfor %}
     </div>
     {% endif %}
     <a class="text-link" href="{{ '/releases/' | relative_url }}">Browse every release</a>
@@ -244,9 +242,9 @@ permalink: /
       <p class="start-intro">Workflow developers can start with the Python client. Site operators can begin with the deployment checklist, network engineers can review device coverage, and existing sites can move directly to operations and upgrades.</p>
       <ul class="start-list">
         <li class="start-card"><h3><a href="{{ '/blog/sense-client-discovery-and-scheduling/' | relative_url }}">Request services from a workflow</a></h3><p><strong>Workflow developer.</strong> Install the Python client, discover endpoints, and schedule a service.</p></li>
-        <li class="start-card"><h3><a href="{{ '/install-quick-start/' | relative_url }}">Plan a SiteRM deployment</a></h3><p><strong>New site.</strong> Understand the Frontend, Agent, Debugger, configuration, and firewall requirements.</p></li>
-        <li class="start-card"><h3><a href="{{ '/getting-started/install-supported-network-devices/' | relative_url }}">Review device capabilities</a></h3><p><strong>Network engineer.</strong> Compare model discovery, VLAN, BGP, diagnostics, and QoS support by platform.</p></li>
-        <li class="start-card"><h3><a href="{{ '/operational/siterm-operations/' | relative_url }}">Operate and troubleshoot SiteRM</a></h3><p><strong>Site operator.</strong> Use service state, topology, monitoring, and active diagnostics in production.</p></li>
+        <li class="start-card"><h3><a href="{{ '/docs/siterm/install-quick-start/' | relative_url }}">Plan a SiteRM deployment</a></h3><p><strong>New site.</strong> Understand the Frontend, Agent, Debugger, configuration, and firewall requirements.</p></li>
+        <li class="start-card"><h3><a href="{{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}">Review device capabilities</a></h3><p><strong>Network engineer.</strong> Compare model discovery, VLAN, BGP, diagnostics, and QoS support by platform.</p></li>
+        <li class="start-card"><h3><a href="{{ '/docs/siterm/operational/siterm-operations/' | relative_url }}">Operate and troubleshoot SiteRM</a></h3><p><strong>Site operator.</strong> Use service state, topology, monitoring, and active diagnostics in production.</p></li>
       </ul>
     </div>
   </div>

@@ -9,12 +9,12 @@
       <input type="search" placeholder="Type to filter" autocomplete="off" data-docs-filter>
     </label>
     <nav aria-label="Documentation sections">
-      {% for section in site.data.navigation.docs %}
+      {% for section in include.sections %}
         <section class="docs-nav-section" data-docs-section>
           {% if section.title != "" %}<h2>{{ section.title }}</h2>{% endif %}
           <ul>
             {% for item in section.children %}
-              <li data-docs-item><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+              <li data-docs-item><a{% if item.url == page.url %} aria-current="page"{% endif %} href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
             {% endfor %}
           </ul>
         </section>

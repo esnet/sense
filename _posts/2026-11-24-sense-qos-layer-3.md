@@ -153,8 +153,8 @@ The host rule for `guaranteedCapped` and for `softCapped` is the same. Whether a
 
 The class still reaches the network in two ways:
 
-- The Agent marks IPv6 packets to the remote prefix with the [DSCP value]({{ '/optional-install/dscp-marking/' | relative_url }}) of the class, so networks that honor DSCP can treat them differently.
-- On routers with network QoS support, SiteRM adds the per-VLAN policer to the request VLAN, the same one as at Layer 2. Support [differs per device]({{ '/getting-started/install-supported-network-devices/' | relative_url }}). On a router without it, the host rule is the only limit at the site.
+- The Agent marks IPv6 packets to the remote prefix with the [DSCP value]({{ '/docs/siterm/optional-install/dscp-marking/' | relative_url }}) of the class, so networks that honor DSCP can treat them differently.
+- On routers with network QoS support, SiteRM adds the per-VLAN policer to the request VLAN, the same one as at Layer 2. Support [differs per device]({{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}). On a router without it, the host rule is the only limit at the site.
 
 ## Where it stops: Kubernetes and Multus
 
@@ -184,7 +184,7 @@ Partly. An entry under `qos.interfaces` with the pod range and the parent interf
 
 ## siterm-qos: traffic control inside the XRootD container
 
-QoS for a Multus pod has to be set where its traffic starts, in the network namespace of the pod. [`siterm-qos`]({{ '/optional-install/siterm-qos/' | relative_url }}) does only that. It is one Python file that runs inside the XRootD container, or in a second container of the same pod, because containers in a pod share the network namespace.
+QoS for a Multus pod has to be set where its traffic starts, in the network namespace of the pod. [`siterm-qos`]({{ '/docs/siterm/optional-install/siterm-qos/' | relative_url }}) does only that. It is one Python file that runs inside the XRootD container, or in a second container of the same pod, because containers in a pod share the network namespace.
 
 <figure class="service-diagram">
   <div class="service-diagram__viewport" tabindex="0" aria-label="Scrollable diagram of siterm-qos inside the XRootD container">
@@ -264,7 +264,7 @@ SITERM_QOS_CAPACITY=50000
 SITERM_QOS_TOTAL=200000
 ```
 
-The host certificate needs read permission on the Frontend. The [installation page]({{ '/optional-install/siterm-qos/' | relative_url }}) has the rest: how to start it, the Frontend permission, a second container without changes to the XRootD image, Docker and Podman, named network namespaces, all settings, and troubleshooting.
+The host certificate needs read permission on the Frontend. The [installation page]({{ '/docs/siterm/optional-install/siterm-qos/' | relative_url }}) has the rest: how to start it, the Frontend permission, a second container without changes to the XRootD image, Docker and Podman, named network namespaces, all settings, and troubleshooting.
 
 ### Check it
 
@@ -304,4 +304,4 @@ kubectl exec <POD> -c <CONTAINER> -- tc -s class show dev net1
 4. Is the storage service in a Multus pod? Run `siterm-qos` in it, with a capacity and a total.
 5. Does the router support network QoS? If it does not, the host rule is the only limit at the site.
 
-The [Layer 3 deployment example]({{ '/getting-started/l3-deployment-example/' | relative_url }}) covers the addresses, routers, and hosts, and the [Agent configuration page]({{ '/customization/configuration-agent/' | relative_url }}) lists the QoS settings.
+The [Layer 3 deployment example]({{ '/docs/siterm/getting-started/l3-deployment-example/' | relative_url }}) covers the addresses, routers, and hosts, and the [Agent configuration page]({{ '/docs/siterm/customization/configuration-agent/' | relative_url }}) lists the QoS settings.

@@ -72,7 +72,7 @@ Within a connection:
 
 - `terminals` identifies the resources to connect. A terminal `uri` must come from discovery, not from another deployment or an old request.
 - `vlan_tag` can be `"any"`, an exact advertised tag such as `"1780"`, or an advertised range such as `"1780-1790"`. Different tags at opposite ends require label translation support; do not assume every path can swap VLANs.
-- `bandwidth.qos_class` is commonly `bestEffort`, `softCapped`, or `guaranteedCapped`. When a capacity is used, it is expressed in Mbps. Enforcement depends on the capabilities and policy of every participating domain; see [Quality of Service]({{ '/operational/quality-of-service/' | relative_url }}).
+- `bandwidth.qos_class` is commonly `bestEffort`, `softCapped`, or `guaranteedCapped`. When a capacity is used, it is expressed in Mbps. Enforcement depends on the capabilities and policy of every participating domain; see [Quality of Service]({{ '/docs/siterm/operational/quality-of-service/' | relative_url }}).
 - `ip_address_pool` selects a pool for the connection. `assign_ip` is then enabled separately on each terminal.
 - `assign_debug_ip` requests a diagnostic address on capable network devices. It does not assign an address to a host.
 
@@ -236,7 +236,7 @@ A debug IP adds an address to a SiteRM-controlled VLAN interface on a capable si
 }
 ```
 
-This combined form (endpoint addresses plus debug addresses) is the portable, checked-in example. Request it only when the selected switching services advertise `config-debug-ip`. SiteRM applies the diagnostic address to the provisioned VLAN interface; device support for active probes still varies, so check the [network-device capability table]({{ '/getting-started/install-supported-network-devices/' | relative_url }}).
+This combined form (endpoint addresses plus debug addresses) is the portable, checked-in example. Request it only when the selected switching services advertise `config-debug-ip`. SiteRM applies the diagnostic address to the provisioned VLAN interface; device support for active probes still varies, so check the [network-device capability table]({{ '/docs/siterm/getting-started/install-supported-network-devices/' | relative_url }}).
 
 ## Layer 3 BGP peering
 
@@ -294,7 +294,7 @@ Use a Layer 3 request when the application traffic belongs to routed prefixes ra
 
 `2001:db8:10::/64` and `2001:db8:20::/64` are non-routable documentation prefixes. Replace them with prefixes that the selected sites own and advertise for this service. The working request does not carry ASNs: SiteRM obtains its local private ASN and allowed subnet pools from site configuration, while the orchestrated model supplies the neighbor information and route policy.
 
-For IPv6, SiteRM accepts `/64` or larger aggregate prefixes; it rejects a request more specific than `/64`. IPv4 routing is represented in SiteRM as well, but a usable IPv4 request requires a compatible profile, pool, and routing service at every participating site. The [complete L3 deployment example]({{ '/getting-started/l3-deployment-example/' | relative_url }}) shows the one-time site preparation and the per-request VLAN, prefix-list, route-map, neighbor, and network statements.
+For IPv6, SiteRM accepts `/64` or larger aggregate prefixes; it rejects a request more specific than `/64`. IPv4 routing is represented in SiteRM as well, but a usable IPv4 request requires a compatible profile, pool, and routing service at every participating site. The [complete L3 deployment example]({{ '/docs/siterm/getting-started/l3-deployment-example/' | relative_url }}) shows the one-time site preparation and the per-request VLAN, prefix-list, route-map, neighbor, and network statements.
 
 Verify all three layers after provisioning:
 
@@ -437,7 +437,7 @@ After the work is complete, cancel the service and delete the instance according
 - Confirm that every endpoint and address pool came from the active deployment's discovery results.
 - Confirm that every selected domain advertises the requested point-to-point, multipoint, debug-IP, or routing capability.
 - Inspect the computed plan before provisioning; do not infer feasibility from a previous request.
-- Compare the manifest with the [SiteRM topology view]({{ '/operational/topology-view/' | relative_url }}) and active delta state.
+- Compare the manifest with the [SiteRM topology view]({{ '/docs/siterm/operational/topology-view/' | relative_url }}) and active delta state.
 - For Layer 2, verify the returned VLAN at each terminal and test the intended endpoint protocol.
 - For debug IP, verify the diagnostic address on the network-device VLAN interface and run only tests supported by that platform.
 - For Layer 3, verify the BGP neighbor, accepted and advertised prefixes, forwarding route, and end-to-end trace.

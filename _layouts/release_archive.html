@@ -10,9 +10,17 @@ layout: default
 
   <section class="site-section">
     <div class="site-container">
-      {% if content != blank %}<div class="prose archive-intro">{{ content }}</div>{% endif %}
       {% assign releases = site.categories.releases %}
-      {% if releases and releases.size > 0 %}
+      {% if page.product %}{% assign releases = releases | where: "product", page.product %}{% endif %}
+      <nav class="action-row release-filters" aria-label="Filter releases by product">
+        <a class="button{% unless page.product %} button-primary{% endunless %}" href="{{ '/releases/' | relative_url }}"{% unless page.product %} aria-current="page"{% endunless %}>All releases</a>
+        {% for product in site.data.products %}
+          {% assign product_path = '/releases/' | append: product[0] | append: '/' %}
+          <a class="button{% if page.product == product[0] %} button-primary{% endif %}" href="{{ product_path | relative_url }}"{% if page.product == product[0] %} aria-current="page"{% endif %}>{{ product[1].name }}</a>
+        {% endfor %}
+      </nav>
+      {% if content != blank %}<div class="prose archive-intro">{{ content }}</div>{% endif %}
+      {% if releases.size > 0 %}
         <div class="release-grid">
           {% for release in releases %}
             {% include release-card.html release=release %}

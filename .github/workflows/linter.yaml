@@ -2,13 +2,16 @@
 name: Linter
 
 on:  # yamllint disable-line rule:truthy
-  push: null
+  push:
+    branches:
+      - main
   pull_request: null
 
-permissions:
-  contents: read
-  packages: read
-  statuses: write
+permissions: {}
+
+concurrency:
+  group: linter-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   linter:
@@ -17,25 +20,31 @@ jobs:
 
     permissions:
       contents: read
-      packages: read
-      # To report GitHub Actions status checks
+      # Super-linter reports one status check per linter.
       statuses: write
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
+      # Only the linters that suit a Jekyll site run. HTML, CSS, and the formatters misread Liquid and the
+      # site's compact CSS. Configuration lives in .github/linters.
       - name: Super-linter
-        uses: super-linter/super-linter/slim@latest  # x-release-please-version
+        uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854  # v9.0.0
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          VALIDATE_ALL_CODEBASE: false
-          VALIDATE_PYTHON_BLACK: false
-          VALIDATE_PYTHON_FLAKE8: false
-          VALIDATE_PYTHON_MYPY: false
-          VALIDATE_PYTHON_ISORT: false
-          VALIDATE_JSCPD: false
-          # To report GitHub Actions status checks
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VALIDATE_ALL_CODEBASE: true
+          VALIDATE_BASH: true
+          VALIDATE_BASH_EXEC: true
+          VALIDATE_GITHUB_ACTIONS: true
+          VALIDATE_GITHUB_ACTIONS_ZIZMOR: true
+          VALIDATE_GITLEAKS: true
+          VALIDATE_GIT_MERGE_CONFLICT_MARKERS: true
+          VALIDATE_MARKDOWN: true
+          VALIDATE_RUBY: true
+          VALIDATE_SPELL_CODESPELL: true
+          VALIDATE_YAML: true

@@ -200,7 +200,7 @@ RDF / MRML namespace prefixes used when the Frontend builds the topology model t
 
 `site` is special: at runtime the Frontend rewrites it to `<site>:<domain>:<year>` using the site's `domain` and `year`, producing the base URN for every resource this site owns (e.g. `urn:ogf:network:example.edu:2025`).
 
-**Do not override these** unless the OGF/NML/MRS schema URIs themselves change and the SENSE team instructs you to. A mismatch between sites (or between a site and SENSE-O) makes the topology unparseable.
+**Do not override these** unless the OGF/NML/MRS schema URIs themselves change and the SENSE team instructs you to. A mismatch between sites (or between a site and SENSE-O) makes the topology unparsable.
 
 ---
 

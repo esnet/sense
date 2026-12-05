@@ -57,7 +57,7 @@ ip neigh
 
 It reads the remaining interface data from the Linux kernel filesystem:
 
-```
+```text
 /sys/class/net/<interface>/operstate
 /sys/class/net/<interface>/mtu
 /sys/class/net/<interface>/speed
@@ -65,6 +65,7 @@ It reads the remaining interface data from the Linux kernel filesystem:
 ```
 
 SiteRM extracts:
+
 - IPv4 and IPv6 addresses with subnet masks
 - IPv4 and IPv6 routing tables (all routes)
 - ARP/NDP neighbor table with MAC address mapping by VLAN
@@ -237,6 +238,7 @@ Two manifest variants are available:
 | `new-vpp-frr.yaml` | 2 NICs bonded | 2Mi only | Dual uplink with XOR/L3-4 bond for higher throughput |
 
 Both variants:
+
 - Use the `sdnsense/vppfrr:dev` Docker image
 - Run VPP with DPDK (privileged pod, `NET_ADMIN`/`SYS_RAWIO`/`IPC_LOCK` capabilities)
 - Create Linux mirror interfaces via VPP LCP (`lcp create`) so FRR can use them for BGP

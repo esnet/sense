@@ -17,7 +17,8 @@ VPP is an open-source packet-processing framework built on DPDK. It forwards pac
 DPDK is a set of libraries through which user-space applications control NICs directly. Bypassing the kernel network stack removes interrupt overhead from the forwarding path.
 
 FRR and VPP split the work this way:
-```
+
+```text
 ┌─────────────────────────────────────────┐
 │  FRR (Control Plane)                    │
 │   BGP, Zebra, route-map management      │
@@ -37,12 +38,14 @@ FRR and VPP split the work this way:
 ## When to use this setup
 
 Use FRR with VPP when:
+
 - Your site requires 10 Gbps or higher routing throughput
 - You are using testbed resources (e.g., FABRIC nodes) with dedicated NICs
 - Standard Linux kernel forwarding is a bottleneck
 - You want jumbo frame support (MTU 9000) at line rate
 
 Use plain FRR when:
+
 - Throughput requirements are below ~5 Gbps
 - The Linux kernel routing stack is sufficient
 - Simpler deployment is preferred
@@ -76,6 +79,7 @@ reboot
 ```
 
 Verify after reboot:
+
 ```bash
 grep HugePages /proc/meminfo
 # Should show HugePages_Total: 8 (or however many you configured)
@@ -84,6 +88,7 @@ grep HugePages /proc/meminfo
 ### Enable IOMMU
 
 Verify IOMMU is active:
+
 ```bash
 dmesg | grep -i iommu
 # Should see: "Intel-IOMMU: enabled"
@@ -92,12 +97,14 @@ dmesg | grep -i iommu
 ### Bind NIC to DPDK-compatible Driver
 
 Identify your NIC's PCI address:
+
 ```bash
 lspci | grep -i ethernet
 # Example: 01:00.0 Ethernet controller: Intel Corporation X710 10GbE Controller
 ```
 
 Load the vfio-pci driver and bind the NIC:
+
 ```bash
 modprobe vfio-pci
 
@@ -135,7 +142,7 @@ VPP configuration is split into startup configuration and runtime interface setu
 
 ### Startup configuration (`/etc/vpp/startup.conf`)
 
-```
+```text
 unix {
   nodaemon
   log /var/log/vpp/vpp.log
@@ -211,7 +218,7 @@ Do not bind the BGP management interface to DPDK. Bind only the high-speed data 
 
 Example FRR BGP configuration for a VPP-backed router:
 
-```
+```text
 !
 router bgp 65001
  bgp router-id 10.0.0.1
@@ -294,6 +301,7 @@ echo "Done tuning $INTF"
 ```
 
 Usage:
+
 ```bash
 chmod +x tune-interface.sh
 ./tune-interface.sh enp1s0
@@ -336,6 +344,7 @@ Persist these in `/etc/sysctl.conf`.
 After the setup is complete:
 
 1. Verify VPP is forwarding:
+
    ```bash
    vppctl show interface
    vppctl show interface address
@@ -343,12 +352,14 @@ After the setup is complete:
    ```
 
 2. Verify FRR BGP peering:
+
    ```bash
    docker exec -it frr vtysh -c "show bgp summary"
    docker exec -it frr vtysh -c "show bgp ipv6 unicast"
    ```
 
 3. Test connectivity:
+
    ```bash
    ping6 <peer_IPv6_address>
    tracepath6 <remote_host>
@@ -356,6 +367,7 @@ After the setup is complete:
 
 4. Verify SENSE manages the node:
    From SiteRM Frontend, run:
+
    ```bash
    siterm-ansible-runner --hostname vpp_frr_router --action getfacts
    ```
@@ -367,6 +379,7 @@ After the setup is complete:
 VPP+FRR can also be deployed as a Kubernetes StatefulSet using [Multus CNI](https://github.com/k8snetworkplumbingwg/multus-cni) to pass physical NICs directly into the pod. This is the recommended approach for sites already managing SENSE infrastructure on Kubernetes.
 
 The Kubernetes deployment uses these pieces:
+
 - `NetworkAttachmentDefinition` objects define each physical NIC attachment using the `host-device` CNI plugin
 - The DPDK NIC is passed directly into the pod (PCI passthrough via `vfio-pci`)
 - VPP inside the pod binds the NIC and creates Linux mirror interfaces via LCP (`lcp create`). These are the interfaces FRR uses for BGP and routing
@@ -444,7 +457,7 @@ Step 2: Create the VPP startup ConfigMap:
 
 The `startup.gate` file configures VPP interfaces at startup. It runs after VPP initializes the DPDK NIC and sets up VLAN sub-interfaces:
 
-```
+```text
 comment { LAN interface }
 set interface state Ethernet1/0/0 up
 set interface mtu packet 9216 Ethernet1/0/0
@@ -515,6 +528,7 @@ env:
 ```
 
 Deploy:
+
 ```bash
 kubectl apply -f vpp-frr-router.yaml
 kubectl -n sense get pods -l app=vpp-frr
@@ -558,7 +572,7 @@ spec:
 
 VPP `startup.gate` for bonded NICs:
 
-```
+```text
 comment { === Interface 1 === }
 set interface state Ethernet1/0/0 up
 set interface mtu packet 9216 Ethernet1/0/0
@@ -614,6 +628,7 @@ env:
 ```
 
 Deploy:
+
 ```bash
 kubectl apply -f new-vpp-frr.yaml
 kubectl -n sense get pods -l app=vpp-frr

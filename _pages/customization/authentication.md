@@ -49,6 +49,7 @@ siterm-usertool create admin --permission admin
 ```
 
 For Kubernetes:
+
 ```bash
 kubectl exec -n sense <siterm-fe-pod> -- siterm-usertool create admin --permission admin
 ```
@@ -214,6 +215,7 @@ allowed_issuers:
 The truststore is rebuilt on each Frontend startup. Certificates from CAs not in this list will be rejected with a 403 error even if technically valid.
 
 To check which CAs are currently trusted, inspect the container:
+
 ```bash
 docker exec -it siterm-fe ls /etc/grid-security/truststore/
 ```
@@ -228,6 +230,7 @@ The Frontend auto-generates an RSA-3072 key pair at startup if one does not alre
 - Public key: `/opt/siterm/jwt_secrets/public_key.pem` (mode 0644)
 
 To rotate keys without a service interruption, place the new key as the active key and move the old key to the `_prev` paths:
+
 - `/opt/siterm/jwt_secrets/private_key_prev.pem`
 - `/opt/siterm/jwt_secrets/public_key_prev.pem`
 
@@ -325,6 +328,7 @@ Agent and Debugger configuration does not need to change. The startup-tree paths
 | Debugger | `debugger/conf/etc/secret-mount/tls.crt` | `debugger/conf/etc/secret-mount/tls.key` |
 
 The Agent's `HTTPLibrary.py` handles the full flow:
+
 1. Checks if the current Bearer token is valid (expires within 2 minutes: refresh)
 2. If refresh token is available: posts session ID + refresh token to `/m2m/token/refresh`
 3. If refresh fails or no token: performs full X.509 challenge-response against `/m2m/token`
@@ -351,6 +355,7 @@ Tokens expire after 60 minutes. The Web UI will prompt you to log in again when 
 ## Upgrading from 1.5.63
 
 1. Create at least one admin user before restarting the Frontend. Pull the new image, enter the container interactively (do not start services yet), and run:
+
    ```bash
    siterm-usertool create admin --permission admin
    ```
@@ -358,6 +363,7 @@ Tokens expire after 60 minutes. The Web UI will prompt you to log in again when 
 2. Start the new Frontend. Alembic migrations run automatically and create the `users` and `refresh_tokens` tables.
 
 3. Verify that auth is working:
+
    ```bash
    curl -X POST https://<FE_HOST>/auth/login \
      -d '{"username":"admin","password":"<your-password"}' \

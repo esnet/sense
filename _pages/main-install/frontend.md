@@ -59,6 +59,7 @@ git clone https://github.com/sdn-sense/siterm-startup
   SiteRM supports the ECDSA P-256 certificates that Let's Encrypt issues by default; you do not need to request an RSA certificate.
 
   **Verify the certificate and key match before copying:**
+
   ```bash
   # Both commands must produce the same SHA-256 hash
   openssl x509 -in /etc/letsencrypt/live/<fqdn>/fullchain.pem -noout -pubkey | openssl sha256
@@ -71,6 +72,7 @@ Copy the certificate and key into the startup tree:
   cp /etc/letsencrypt/live/<your-frontend-fqdn>/fullchain.pem fe/conf/etc/secret-mount/tls.crt
   cp /etc/letsencrypt/live/<your-frontend-fqdn>/privkey.pem fe/conf/etc/secret-mount/tls.key
   ```
+
 - Start the service with `cd fe/docker/ && ./run.sh -i latest`. The `-i latest` option selects the stable image.
 - If the Frontend reaches a network device only over IPv6, use host networking: `cd fe/docker/ && ./run.sh -i latest -n host`.
 
@@ -119,4 +121,4 @@ siterm-ansible-runner --printports
 siterm-ansible-runner --fulldebug
 ```
 
-AutoGOLE Grafana monitors SiteRM deployments. If the site is not registered, contact **sense-info@es.net**. See [SiteRM Operations]({{ '/operational/siterm-operations/' | relative_url }}) for details.
+AutoGOLE Grafana monitors SiteRM deployments. If the site is not registered, contact **<sense-info@es.net>**. See [SiteRM Operations]({{ '/operational/siterm-operations/' | relative_url }}) for details.

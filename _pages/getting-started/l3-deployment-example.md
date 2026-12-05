@@ -19,7 +19,7 @@ There are two ways to provide the address space:
 - Model A (recommended): one /60 routed to the SENSE router. The router has one gateway address for the whole /60, every host has one address in each of its 16 /64s, and SENSE uses each /64 as a separate path. Most examples use this model.
 - Model B: individual /64s, each with its own gateway and configured by hand on the network devices. See [Model B](#model-b-individual-64s) for what changes.
 
-> The addresses, names, and AS numbers are documentation values: `2001:db8::/32` (RFC 3849), `example.org`, `192.0.2.0/24`, and AS 64496 (RFC 5398). Replace them with values from your site. Before starting, contact the SENSE team at sense-info@es.net for a private ASN, a VLAN range, and the ESnet port details.
+> The addresses, names, and AS numbers are documentation values: `2001:db8::/32` (RFC 3849), `example.org`, `192.0.2.0/24`, and AS 64496 (RFC 5398). Replace them with values from your site. Before starting, contact the SENSE team at <sense-info@es.net> for a private ASN, a VLAN range, and the ESnet port details.
 
 ## How SENSE steers traffic
 
@@ -99,7 +99,7 @@ SiteRM adds and removes only the per-request pieces: WAN VLANs, the VLAN interfa
 
 ### Border router
 
-```
+```text
 interface Ethernet1/10
   description PTP to SENSE router
   no switchport
@@ -117,7 +117,7 @@ If LHCONE is in a separate VRF on your border router, add the same /60 route in 
 
 ### SENSE router
 
-```
+```text
 feature bgp
 feature interface-vlan
 feature lldp
@@ -181,7 +181,7 @@ Notes:
 
 Give SiteRM a login and SNMP read access from the Frontend:
 
-```
+```text
 username sense role network-admin
 username sense sshkey ssh-ed25519 AAAA...replace... sense@sense-fe
 snmp-server user sense-ro network-operator auth sha <auth-pass> priv aes-128 <priv-pass>
@@ -355,7 +355,7 @@ print("\n".join(reverse))
 
 Output (first lines):
 
-```
+```text
 ; ---- forward zone ----
 dtn-01.t2.example.org.             IN AAAA 2001:db8:6020:f010::100
 dtn-f011-01.t2.example.org.        IN AAAA 2001:db8:6020:f011::100
@@ -414,7 +414,7 @@ The redirector must keep each client in one subnet. A request sent to `redir-f01
 
 Run one XRootD instance per data server, listening on all addresses. Add this so third-party copies leave from the address the request arrived on:
 
-```
+```text
 if exec xrootd
   tpc.fixed_route 1
 fi
@@ -448,7 +448,7 @@ podman container prune -f
 
 `haproxy.cfg`, general part (tune limits and timeouts for your site):
 
-```
+```text
 global
     lua-load /etc/haproxy/random-redirect.lua
     log stdout format raw local0 debug
@@ -569,7 +569,7 @@ end)
 
 With dCache, run the WebDAV door in proxy mode on a host configured as in [Step 3](#step-3-configure-the-hosts). Only the door host needs the extra subnets; the pools stay on a single subnet. Add more proxy doors if one is not enough.
 
-```
+```text
 # Address the door uses for its internal connection to the pools
 webdav.net.internal=<door address towards the pools>
 webdav.redirect.on-write=false
@@ -595,7 +595,7 @@ Then repeat the test through HAProxy with `davs://redir-f011.t2.example.org:1094
 
 Site configuration lives in [rm-configs](https://github.com/sdn-sense/rm-configs) (see the [Quick-Start Guide]({{ '/install-quick-start/' | relative_url }})):
 
-```
+```text
 T2_US_Example/
   mapping.yaml
   FE/main.yaml
@@ -771,7 +771,7 @@ With `qos.interfaces` set, SiteRM shares the bandwidth of a priority path over a
 
 Example: Rucio asks for a priority path between `T2_US_Example` and a remote site. DMM takes the free subnet `2001:db8:6020:f013::/64` here and `2001:db8:9000:a2::/64` at the remote site, whose SENSE router uses AS 65020. SiteRM applies (request id `168313`, VLAN 3606):
 
-```
+```text
 vlan 3606
 interface Vlan3606
   mtu 9216
@@ -804,7 +804,7 @@ router bgp 65010
 
 When the Rucio rule finishes, DMM cancels the path and SiteRM removes everything it added:
 
-```
+```text
 no ipv6 prefix-list sense-168313-from
 no ipv6 prefix-list sense-168313-to
 no route-map sense-168313-mapin permit 10
@@ -840,7 +840,7 @@ The steps are the same as Model A. What changes:
 1. Allocation: each /64 must be unused everywhere else at the site. If a /64 was configured on an existing VLAN, remove it there first.
 2. Border router: one route per /64, and each /64 must be covered by your upstream and LHCONE announcements:
 
-   ```
+   ```text
    ipv6 route 2001:db8:7a00:100::/64  2001:db8:7a00:ff00::2
    ipv6 route 2001:db8:7a00:2841::/64 2001:db8:7a00:ff00::2
    ipv6 route 2001:db8:7a00:3922::/64 2001:db8:7a00:ff00::2
@@ -849,7 +849,7 @@ The steps are the same as Model A. What changes:
 
 3. SENSE router: one gateway address per /64. Each /64 is then a connected route, so BGP finds the exact /64 without static routes:
 
-   ```
+   ```text
    interface Vlan1010
      description gateway for the SENSE /64s
      mtu 9216

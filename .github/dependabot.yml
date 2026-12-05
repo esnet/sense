@@ -1,0 +1,15 @@
+---
+# The workflows pin actions to commit SHAs; Dependabot proposes the updates.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Wait a week after a release, so a compromised one is likely caught before it is proposed.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"

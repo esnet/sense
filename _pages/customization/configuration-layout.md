@@ -19,7 +19,7 @@ The SENSE team maintains the public [SiteRM configuration repository](https://gi
 ```yaml
 ---
 8feb35ed655904aa30d466658756a87f: # echo -n "<hostname>" | md5sum - replace hostname with full fqdn
-  config: FE/ # This is the directory where configuration files will be stored for that hostname. Directory name can be anything. To make it easier in future, preferrable to use fqdn hostname for dir names
+  config: FE/ # This is the directory where configuration files will be stored for that hostname. Directory name can be anything. To make it easier in future, preferable to use fqdn hostname for dir names
   maintainer: "Justas Balcas" # Name of the person responsible for the this specific deployment
   status: production # Status of the deployment. Can be production, development, testing
   type: FE # Type of the deployment. Can be FE, Agent, Debugger

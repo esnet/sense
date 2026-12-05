@@ -83,6 +83,7 @@ kubectl exec -n sense <siterm-debugger-pod> -- siterm-liveness
 Open the Frontend Web UI at `https://<frontend-fqdn>:<port>`, then open **Debug**. Confirm that the DTN appears as a source for ping, traceroute, and iperf3 tests.
 
 Test a debug action from the Web UI:
+
 1. Navigate to the Frontend Web UI
 2. Go to **Debug** > **Ping**
 3. Select the source DTN (the host running the Debugger)

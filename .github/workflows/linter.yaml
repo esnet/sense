@@ -1,13 +1,13 @@
 ---
 name: Linter
 
-on:  # yamllint disable-line rule:truthy
+on: # yamllint disable-line rule:truthy
   push:
     branches:
       - main
   pull_request: null
 
-permissions: {}
+permissions: { }
 
 concurrency:
   group: linter-${{ github.ref }}
@@ -43,6 +43,8 @@ jobs:
           VALIDATE_GITHUB_ACTIONS: true
           VALIDATE_GITHUB_ACTIONS_ZIZMOR: true
           VALIDATE_GITLEAKS: true
+          VALIDATE_JAVASCRIPT_ES: true
+          VALIDATE_JSON: true
           VALIDATE_GIT_MERGE_CONFLICT_MARKERS: true
           VALIDATE_MARKDOWN: true
           VALIDATE_RUBY: true

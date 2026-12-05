@@ -1,7 +1,7 @@
 # SENSE Documentation
 
-Documentation for the SENSE ecosystem, published at <https://esnet.github.io/sense/>: the SENSE architecture,
-services, and use cases, and the documentation for each SENSE product.
+Documentation for the SENSE ecosystem, published at <https://esnet.github.io/sense/>. This site holds information
+about the SENSE architecture, services, and use cases, as well as full documentation for each SENSE component product.
 
 ## Local Development
 

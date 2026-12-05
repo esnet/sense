@@ -61,6 +61,7 @@ ip6tables -t mangle -A OUTPUT \
 ```
 
 The L3 rules have these constraints:
+
 - Rules go in the **mangle** table, **OUTPUT** chain (marks locally-originated traffic)
 - Each rule is tagged with a structured comment (`SENSE_<type>_DSCP<value>_<uuid>`) for identification
 - Rules are applied idempotently: the Agent checks if a rule already exists before adding

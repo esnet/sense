@@ -36,7 +36,6 @@ The advanced `main.yaml` sections (`ansible`, `daemoncontrols`, `debuggers`, `pr
 
 ## Frontend authentication (`auth.yaml` and `auth-re.yaml`)
 
-
 For X.509 machine-to-machine authentication, the Frontend accepts certificates whose distinguished names (DNs) appear in the site's authentication files. Store exact DNs in `/<SITENAME>/<FE_DIRNAME>/auth.yaml`; the example layout uses `/T3_US_SITENAME/FE/auth.yaml`. Add the certificate DN for every DTN or host that must call the Frontend. This example grants the SENSE services write access:
 
 ```yaml

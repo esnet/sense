@@ -95,11 +95,13 @@ Place SSH keys on the host inside the `siterm-startup` directory tree. The start
 The startup script mounts `fe/conf/opt/` at `/opt/` inside the container, so both paths refer to the same file.
 
 SSH refuses a private key that other users can read. Set its mode to `600`:
+
 ```bash
 chmod 600 fe/conf/opt/siterm/config/ssh-keys/id-rsa-sense
 ```
 
 After placing the key, set the `sshkey` parameter in `fe/conf/etc/ansible-conf.yaml` to the container-internal path:
+
 ```yaml
 sshkey: /opt/siterm/config/ssh-keys/id-rsa-sense
 ```
@@ -185,7 +187,6 @@ snmpParams:
     privacy_protocol: <privacy_protocol, like: DES, AES>
     privacy_password: <privacy_password>
 ```
-
 
 ### Examples
 

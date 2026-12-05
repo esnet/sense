@@ -20,7 +20,7 @@ The endpoint is normal `node_exporter` behavior, but compliance tools may still 
 
 The SiteRM Frontend proxies `node_exporter` metrics. AutoGOLE Prometheus and other monitoring systems scrape the Frontend, which forwards each request to the Agent's exporter. Port 9100 remains closed to the public internet and external monitoring networks.
 
-```
+```text
 AutoGOLE Prometheus
         │
         ▼
@@ -105,6 +105,7 @@ To persist nftables rules:
 nft list ruleset > /etc/nftables.conf
 systemctl enable nftables
 ```
+
 ---
 
 ## Step 3: Configure the Agent for Passthrough
@@ -151,18 +152,20 @@ curl -k https://<FE_HOST>:8443/api/<SITENAME>/monitoring/prometheus/passthrough/
 
 You should see Prometheus text-format output beginning with lines like:
 
-```
+```text
 # HELP go_gc_duration_seconds A summary of the pause duration of garbage collection cycles.
 # TYPE go_gc_duration_seconds summary
 ...
 ```
 
 If you get HTTP 404, check:
+
 - The `hostname` in the URL matches the hostname the agent registered with (check the `hosts` table or the FE API).
 - `node_exporter_passthrough: true` is set in the agent's `main.yaml`.
 - The agent has synced its config (restart the agent if needed).
 
 If you get HTTP 502, check:
+
 - The Frontend can reach port 9100 on the agent host (firewall rule for the FE IP is in place).
 - `node_exporter` is running on the agent.
 - The `node_exporter` value in `main.yaml` uses a hostname/IP reachable from the Frontend, not `localhost` (unless the FE and agent are on the same host).
@@ -179,4 +182,3 @@ If you get HTTP 502, check:
 | Port 9100 restricted | On each Agent/DTN: allow only Frontend addresses with iptables or nftables |
 | Passthrough enabled | In Agent `main.yaml`: set `node_exporter` and `node_exporter_passthrough: true` |
 | Metrics returned | `curl -k https://<FE>:8443/api/<SITE>/monitoring/prometheus/passthrough/<HOST>` |
-

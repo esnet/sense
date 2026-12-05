@@ -56,7 +56,7 @@ site.glob("**/*.html").each do |source|
 
     target_document = target == source ? document : Nokogiri::HTML(target.read)
     fragment = URI.decode_www_form_component(uri.fragment)
-    found = target_document.xpath('//*[@id=$id or @name=$id]', nil, id: fragment).any?
+    found = target_document.xpath("//*[@id=$id or @name=$id]", nil, id: fragment).any?
     errors << "#{source.relative_path_from(site)}: missing fragment ##{fragment} in #{raw}" unless found
   rescue URI::InvalidURIError, ArgumentError => error
     errors << "#{source.relative_path_from(site)}: invalid #{attribute} #{raw.inspect} (#{error.message})"

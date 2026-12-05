@@ -17,7 +17,7 @@ sidebar:
 | AmSC-IRO / SENSE-O User Manual | [https://amsc-iro-docs-c88e53.gitlab.io/user-manual/index.html](https://amsc-iro-docs-c88e53.gitlab.io/user-manual/index.html) |
 | AmSC-IRO API Reference (OpenAPI) | [https://amsc-iro-docs-c88e53.gitlab.io/api-reference/index.html](https://amsc-iro-docs-c88e53.gitlab.io/api-reference/index.html) |
 | SENSE Monitoring Dashboard | [https://autogole-grafana.nrp-nautilus.io](https://autogole-grafana.nrp-nautilus.io) |
-| SENSE Email Contact | sense-info@es.net |
+| SENSE Email Contact | <sense-info@es.net> |
 
 ---
 

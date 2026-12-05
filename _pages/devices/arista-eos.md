@@ -66,6 +66,7 @@ show ipv6 route vrf all | json
 ```
 
 SiteRM extracts:
+
 - System version and hardware platform
 - Interface details: description, MAC, MTU, bandwidth/speed, operational status, IPv4/IPv6 addresses, VRF assignments
 - VLAN memberships and switchport trunk/access assignments

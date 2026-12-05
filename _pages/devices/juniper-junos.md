@@ -110,6 +110,7 @@ VLAN listing depends on `vlanmode`. The `show vlans detail` command above is use
 All other facts commands (version, ethernet-switching table, interfaces, LLDP, AE interfaces, routes) are identical across modes.
 
 SiteRM extracts:
+
 - System version, hardware platform, serial number
 - Interface details: description, MAC, MTU, operational status, IPv4/IPv6 addresses, VRF assignments
 - VLAN membership and ethernet switching tables
@@ -123,10 +124,12 @@ SiteRM only includes a port in the topology model if the facts collection recogn
 
 - Standard mode (EX/QFX): a port is a switchport when its `show interfaces` output has a logical unit with address family `ethernet-switching` configured.
 - MX / PTX: these platforms use `encapsulation vlan-bridge` inside a `virtual-switch` routing-instance instead of configuring `ethernet-switching` on VLAN-service ports (see [MX / PTX Virtual-Switch Mode](#mx--ptx-virtual-switch-mode)). SiteRM treats a port as switchport-capable when its `Link-level type` is `Flexible-Ethernet`, for example:
-  ```
+
+  ```text
   show interfaces ae14 | match "Link-level"
     Link-level type: Flexible-Ethernet, MTU: 9192, Speed: 400Gbps, ...
   ```
+
   This applies to both physical ports and AE (LAG) bundles.
 
 ---
@@ -140,6 +143,7 @@ This section covers standard mode (`vlanmode: standard`, the default), used on E
 ### L3 interface mode: `vlan` vs `irb`
 
 Juniper devices use either a `vlan` logical unit or an `irb` (Integrated Routing and Bridging) unit for L3 VLAN interfaces, depending on the platform:
+
 - EX series switches typically use `vlan` units
 - QFX series switches typically use `irb` units
 

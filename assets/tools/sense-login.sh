@@ -68,7 +68,7 @@ while (($#)); do
     --offline)    OFFLINE=1 ;;
     --force)      FORCE=1 ;;
     --no-login)   NO_LOGIN=1 ;;
-    --env)        MODE=env ;;
+    --env)        MODE="env" ;;
     --token)      MODE=token ;;
     --status)     MODE=status ;;
     --logout)     MODE=logout ;;
@@ -112,6 +112,8 @@ trap cleanup EXIT
 # serialise read-refresh-write with a mkdir lock (flock is not on macOS).
 acquire_lock() {
   local tries=0 mtime
+  # -m applies only to the token directory, leaving parents such as $HOME untouched.
+  # shellcheck disable=SC2174
   mkdir -p -m 700 "$(dirname "$TOKEN_FILE")"
   until mkdir "$LOCK_DIR" 2>/dev/null; do
     mtime=$(stat -c %Y "$LOCK_DIR" 2>/dev/null || stat -f %m "$LOCK_DIR" 2>/dev/null || echo 0)
@@ -454,7 +456,7 @@ case $MODE in
     else describe cache-file; fi
     if [[ -n $others ]]; then
       say "Other cached logins (pick one with KC=... REALM=... CLIENT_ID=...):"
-      say "$(sed 's/^/  /' <<<"$others")"
+      say "  ${others//$'\n'/$'\n'  }"
     fi
     [[ $CACHE != '{}' ]] ;;
   *)

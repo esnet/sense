@@ -8,7 +8,7 @@ sidebar:
   nav: "docs"
 ---
 
-Before you deploy SiteRM, contact the SENSE team at **sense-info@es.net** to review orchestration, policy, and security requirements.
+Before you deploy SiteRM, contact the SENSE team at **<sense-info@es.net>** to review orchestration, policy, and security requirements.
 
 A SiteRM deployment consists of three services:
 
@@ -97,7 +97,6 @@ Each site's hardware and topology differ. Use the component guides for configura
 
 For a complete worked example (IPv6 allocation, router configuration, DNS, certificates, storage redirector and SiteRM configuration for 8 storage servers), see [Example: L3 Deployment]({{ '/getting-started/l3-deployment-example/' | relative_url }}).
 
-
 ## Quick installation notes for new sites
 
 ### Configuration preparation
@@ -122,7 +121,8 @@ mkdir -p $SITENAME/FE
 ```
 
 The minimum layout under `$SITENAME/` is:
-```
+
+```text
 mapping.yaml        # MD5 → config directory mapping
 FE/main.yaml        # Frontend configuration
 FE/auth.yaml        # Authorized X.509 DNs

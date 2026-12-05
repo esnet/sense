@@ -57,6 +57,7 @@ show system
 ```
 
 SiteRM extracts:
+
 - System MAC address (`show system`)
 - Interface details: description, MAC, MTU, bandwidth/speed, operational status, IPv4/IPv6 addresses, VRF assignments, tagged VLAN members
 - LLDP neighbors, including the remote hostname, port, and chassis ID used to stitch the topology

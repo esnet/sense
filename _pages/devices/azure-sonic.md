@@ -56,6 +56,7 @@ show lldp neighbor
 ```
 
 SiteRM extracts:
+
 - Full running configuration as JSON (VLANs, port assignments, BGP, VRFs, static routes)
 - Interface status: operational state, MTU, speed, media type, line protocol
 - Port-channel members and VLAN membership (tagged/untagged)
@@ -106,6 +107,7 @@ Azure SONiC BGP is managed through FRRouting (FRR) which is embedded in SONiC. T
 ### Example: BGP (ASN 64513, VRF `lhcone`)
 
 SENSE creates:
+
 - IPv6 prefix lists for inbound and outbound route filtering
 - Route maps binding the prefix lists
 - BGP neighbor configuration with VRF-scoped address-family

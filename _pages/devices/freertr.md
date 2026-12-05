@@ -69,6 +69,7 @@ show lldp detail <interface_name>
 ```
 
 SiteRM extracts:
+
 - Platform version, hardware ID, hostname (`show platform`)
 - Full running configuration (`show running-config`)
 - Interface status, descriptions, MAC addresses, MTU, bandwidth (`show interfaces`)

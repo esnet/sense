@@ -25,7 +25,7 @@ Install it if:
 
 ## Architecture
 
-```
+```text
 Network Switches (SNMPv1/v2c/v3)
          │
          │ SNMP queries (UDP 161)

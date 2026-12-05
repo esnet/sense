@@ -24,7 +24,7 @@ This setup fits sites that need BGP between network domains without a dedicated 
 
 ## Architecture
 
-```
+```text
 SENSE Orchestrator
        |
   SiteRM Frontend
@@ -104,7 +104,7 @@ bgpd_options="   -A 127.0.0.1"
 
 Create the initial configuration at `./etc/frr/frr.conf`. Replace `REPLACEME_HOSTNAME` and `REPLACEME_ASN` with your site's values:
 
-```
+```text
 !
 frr version 8.4_git
 frr defaults traditional
@@ -121,7 +121,8 @@ end
 Example for two peering FRR nodes (Node A and Node B):
 
 Node A (`192.168.101.1`, ASN 65001):
-```
+
+```text
 !
 router bgp 65001
  bgp router-id 192.168.101.1
@@ -150,7 +151,8 @@ end
 ```
 
 Node B (`192.168.101.2`, ASN 65002):
-```
+
+```text
 !
 router bgp 65002
  bgp router-id 192.168.101.2
@@ -179,7 +181,8 @@ end
 ```
 
 Create the `vtysh.conf`:
-```
+
+```text
 service integrated-vtysh-config
 ```
 
@@ -270,12 +273,14 @@ To persist across reboots, add these to `/etc/sysctl.conf`.
 After the FRR container is running and SiteRM Frontend is configured:
 
 1. Check BGP peering from inside FRR:
+
    ```bash
    docker exec -it frr vtysh -c "show bgp summary"
    docker exec -it frr vtysh -c "show ip route"
    ```
 
 2. Verify SiteRM can reach FRR via Ansible:
+
    ```bash
    # From inside the SiteRM Frontend container:
    siterm-ansible-runner --hostname frr_router --action getfacts

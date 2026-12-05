@@ -39,7 +39,7 @@ sidebar:
 | helm-charts | Kubernetes Helm charts for SiteRM deployment | [https://github.com/sdn-sense/helm-charts](https://github.com/sdn-sense/helm-charts) |
 | rm-configs | Example site configuration files | [https://github.com/sdn-sense/rm-configs](https://github.com/sdn-sense/rm-configs) |
 | vpp-frr | VPP + FRR software router reference implementation | [https://github.com/sdn-sense/vpp-frr](https://github.com/sdn-sense/vpp-frr) |
-| SENSE documentation | This documentation site | [https://esnet.github.io/sense/](https://esnet.github.io/sense/) |
+| SENSE documentation | This documentation site | [https://software.es.net/sense/](https://software.es.net/sense/) |
 
 ---
 

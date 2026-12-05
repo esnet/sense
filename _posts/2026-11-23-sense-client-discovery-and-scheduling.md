@@ -54,7 +54,7 @@ SENSE-O's Keycloak gives tokens to the public `sense-cli` client through the OAu
 
 ```bash
 mkdir -p ~/.sense
-curl -fsSL -o ~/.sense/sense-login.sh https://esnet.github.io/sense/assets/tools/sense-login.sh
+curl -fsSL -o ~/.sense/sense-login.sh https://software.es.net/sense/assets/tools/sense-login.sh
 chmod 700 ~/.sense/sense-login.sh
 ~/.sense/sense-login.sh
 ```

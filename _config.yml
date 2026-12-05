@@ -4,7 +4,7 @@ email: sense-info@es.net
 description: >-
   SENSE lets science workflows request, provision, monitor, and troubleshoot
   end-to-end network services across sites and administrative domains.
-url: https://esnet.github.io
+url: https://software.es.net
 baseurl: "/sense"
 repository: esnet/sense
 github_username: esnet

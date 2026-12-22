@@ -28,8 +28,13 @@ site.glob("**/*.html").each do |source|
   document = Nokogiri::HTML(source.read)
   source_url = "#{SiteConfig::BASE}/#{source.relative_path_from(site)}".sub(%r{/index\.html\z}, "/")
 
-  document.css("a[href], img[src], script[src], link[href]").each do |element|
-    attribute = element["href"] ? "href" : "src"
+  checked_attributes = {
+    "a" => %w[href], "img" => %w[src], "script" => %w[src], "link" => %w[href],
+    "video" => %w[src poster], "source" => %w[src]
+  }
+  targets = document.css("a[href], img[src], script[src], link[href], video[src], video[poster], source[src]")
+  targets.flat_map { |el| checked_attributes.fetch(el.name, []).select { |a| el.key?(a) }.map { |a| [el, a] } }
+         .each do |element, attribute|
     raw = element[attribute].to_s.strip
     next if raw.empty? || raw.start_with?("mailto:", "tel:", "data:", "javascript:")
 

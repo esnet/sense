@@ -136,6 +136,21 @@ share = request x capacity of the container / capacity of all containers in the 
 
 Installation, configuration and troubleshooting: [QoS only service (siterm-qos)]({{ '/docs/siterm/optional-install/siterm-qos/' | relative_url }}).
 
+## Admin-controlled host QoS
+
+When you set `qos.admin_control: true` in an Agent's `main.yaml` (default `false`), site administrators (`admin` permission in `siterm-usertool`) can apply host-level FireQOS classes from the Frontend Web UI (**Host QoS**, `/qos.html`) or the `/api/<sitename>/qos` REST endpoints. SiteRM 1.6.5 and older images do not include this feature ([siterm#1020](https://github.com/sdn-sense/siterm/pull/1020)). Replace the example interface name `ens1f0np0` and IPv6 prefix `2001:db8:10::/48` below with your host's values:
+
+```text
+interface ens1f0np0 admin-out output rate 100gbit
+  class bulk commit 20gbit max 100gbit burst 300000 cburst 300000
+    match6 dst 2001:db8:10::/48
+```
+
+- **Validated FireQOS subset.** Both the Frontend and Agent validate each line before the Agent writes `/etc/firehol/fireqos.conf`. SiteRM accepts `interface` and `interface46`, `class` (`commit`, `max`, `prio`; `group` is reserved), and `match` and `match6` (`src`, `dst`, `sport`, `dport`, `all`) statements with integer rates (`kbit`, `mbit`, `gbit`, or `1`–`100%` on classes) and allowlisted `tc` parameters (`mtu`, `mpu`, `quantum`, `burst`, `cburst`, `qdisc` `sfq`/`fq_codel`/`codel`/`pfifo`, and `balanced`); it rejects `minrate`, decimals, leading zeros, and shell metacharacters.
+- **Capacity accounting.** Once an Agent reports a policy as `applied`, SiteRM subtracts the committed bandwidth per NIC (counting at least 1% of the interface rate for each named non-`default` class and keeping at least 1 Mbps free for SENSE) from the host's advertised `maximumCapacity` so SENSE does not overcommit the link.
+- **Coexistence and rollback.** Admin QoS coexists with SENSE VLAN circuits (`vlan.<id>` subinterfaces) and pauses automatically while a site-wide **QoS Stop** is active. Because SiteRM does not share a network device between Admin QoS and a SENSE Layer 3 block (`hostlevel` on that NIC or `privatens` on the master NIC), applying Admin QoS reports `failed` when a SENSE Layer 3 block is already active on that NIC, and skips a conflicting SENSE Layer 3 block that arrives later. If `fireqos start` fails, the Agent rolls back to the previous rules and reports `failed` with standard error output.
+- **Admin API endpoints.** `GET /api/<sitename>/qos` lists policies and Agent status; `PUT /api/<sitename>/qos` validates and queues a new policy version (`hostnames`, such as `["*"]` for all hosts, `config`, and `baseversion`); `PUT /api/<sitename>/qos/state` sets `enabled` (`hostnames` and `enabled`); and `GET /api/<sitename>/qos/<hostname>` returns a host's current policy, status, and history.
+
 ## Traffic control tuning support
 
 Administrators can tune the `tc` parameters in the SiteRM configuration:

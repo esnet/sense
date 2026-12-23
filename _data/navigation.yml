@@ -25,6 +25,8 @@ docs:
         url: /services/
       - title: "Frequently Asked Questions"
         url: /faq/
+      - title: "Real-time Monitoring (RTMon)"
+        url: /rtmon/
       - title: "A Practical Guide to SENSE Network Service Requests"
         url: /blog/sense-network-service-examples/
       - title: "SENSE Client Recipes: Discovery, Bandwidth, and Scheduling"

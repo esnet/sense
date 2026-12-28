@@ -100,7 +100,7 @@ required_outputs.each do |relative_path|
   errors << "missing required output: #{relative_path}" unless site.join(relative_path).file?
 end
 
-release_counts = { "siterm" => 17, "sense-o" => 6 }.freeze
+release_counts = { "siterm" => 17, "sense-o" => 7 }.freeze
 release_articles = site.glob("releases/*/*/index.html")
 if release_articles.length != release_counts.values.sum
   errors << "expected #{release_counts.values.sum} rendered release articles, found #{release_articles.length}"
@@ -136,7 +136,7 @@ blog_pages = {
   "blog/index.html" => 10,
   "blog/page/2/index.html" => 10,
   "blog/page/3/index.html" => 10,
-  "blog/page/4/index.html" => 6
+  "blog/page/4/index.html" => 7
 }.freeze
 
 blog_links = []
@@ -204,7 +204,7 @@ end
 first_blog_page = site.join("blog/index.html")
 if first_blog_page.file?
   first_title = Nokogiri::HTML(first_blog_page.read).at_css("[data-blog-entry] .blog-card__title")&.text.to_s.strip
-  unless first_title == "SENSE in Use for SC26"
+  unless first_title == "SENSE-O 26.12.0"
     errors << "blog/index.html: unexpected newest entry #{first_title.inspect}"
   end
 end

@@ -34,6 +34,8 @@ bundle exec rake site:links     # or site:build, site:structure, site:seo, each 
 
 CI builds every PR and deploys `_site` from `main`.
 
+Commit messages are one line: `docs:` for content, `agents:` for skills and agent guidance.
+
 ## Site architecture
 
 - `_pages/` pages set explicit permalinks. The ecosystem docs hub is `/docs/`; guides use `/docs/<product>/...`.
